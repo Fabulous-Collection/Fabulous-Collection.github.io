@@ -1,0 +1,652 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Fabulous Collection | 同人サークル</title>
+  <meta name="description" content="☁️ 人生敗北者の共同サークル「Fabulous Collection」公式サイト。漫画・グッズ・イベント情報をお届けします。">
+
+  <!-- ===================================================
+    検索避け設定
+    公開前に「noindex, nofollow」→「index, follow」に変更するか、
+    この行ごと削除してください。
+  =================================================== -->
+  <meta name="robots" content="noindex, nofollow">
+
+  <!-- ===================================================
+    OGP（SNSシェア用）タグ
+    og:image には 1200×630px 程度の画像パスを指定してください。
+    GitHub Pages 公開後は URL をフルパスに更新してください。
+  =================================================== -->
+  <meta property="og:title"       content="Fabulous Collection | 同人サークル">
+  <meta property="og:description" content="くもりと人生敗北者の共同サークル「Fabulous Collection」公式サイト。">
+  <meta property="og:type"        content="website">
+  <meta property="og:url"         content="https://your-username.github.io/FabulousCollection/">
+  <meta property="og:image"       content="https://your-username.github.io/FabulousCollection/images/ogp.png">
+  <meta property="og:site_name"   content="Fabulous Collection">
+  <meta name="twitter:card"       content="summary_large_image">
+  <meta name="twitter:site"       content="@fabulous__02">
+
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;600&family=Petit+Formal+Script&family=Montserrat:wght@400;600;700&family=Zen+Kaku+Gothic+New:wght@400;500;700&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+  <!-- ===================================================
+    ローディングオーバーレイ
+    js/main.js がフェードアウト後に display:none にします。
+  =================================================== -->
+  <div id="loading-overlay" aria-hidden="true">
+    <div class="loading-inner">
+      <!-- ロゴ画像を使う場合: <img src="images/logo.png" alt="Fabulous Collection"> -->
+      <p class="loading-deco" aria-hidden="true">✦ ✦ ✦</p>
+      <p class="loading-circle-name">Fabulous Collection</p>
+      <p class="loading-tagline">同人サークル</p>
+    </div>
+  </div>
+
+  <!-- ===================================================
+    テーマ切り替えボタン（右上固定・ハンバーガーの左隣）
+    js/main.js がクリックで <html> の data-theme を切り替えます。
+    ○ = ライトモード（白背景）  ● = ダークモード（黒背景）
+  =================================================== -->
+  <button id="theme-btn" class="theme-btn" aria-label="テーマを切り替える" title="テーマ切り替え">
+    <span class="theme-btn__dot" aria-hidden="true"></span>
+  </button>
+
+  <!-- ===================================================
+    ハンバーガーメニューボタン（右上固定）
+  =================================================== -->
+  <button id="menu-btn" class="menu-btn" aria-label="メニューを開く" aria-expanded="false" aria-controls="drawer">
+    <span class="menu-btn__line"></span>
+    <span class="menu-btn__line"></span>
+    <span class="menu-btn__line"></span>
+  </button>
+
+  <!-- ===================================================
+    ドロワーメニュー
+  =================================================== -->
+  <nav id="drawer" class="drawer" aria-hidden="true">
+    <ul class="drawer__list">
+      <li><a href="#top"     class="drawer__link">Top</a></li>
+      <li><a href="#news"    class="drawer__link">News &amp; Event</a></li>
+      <li><a href="#gallery" class="drawer__link">Gallery</a></li>
+      <li><a href="#goods"   class="drawer__link">Goods</a></li>
+      <li><a href="#member"  class="drawer__link">Member</a></li>
+      <li><a href="#contact" class="drawer__link">Contact</a></li>
+    </ul>
+  </nav>
+  <!-- ドロワー背後の暗幕オーバーレイ -->
+  <div id="drawer-overlay" class="drawer-overlay" aria-hidden="true"></div>
+
+  <!-- ===================================================
+    メインコンテンツ
+  =================================================== -->
+  <main>
+
+    <!-- =============================================
+      1. Top（メインビジュアル）
+    ============================================= -->
+    <section id="top" class="section section--hero">
+      <!-- 看板イラスト: images/hero.jpg などのパスに差し替えてください -->
+      <div class="hero__visual">
+        <div class="hero__image-placeholder">
+          <span>看板イラスト</span>
+        </div>
+
+        <!-- サークル名・キャッチコピーを画像の下部にオーバーレイ -->
+        <div class="hero__overlay fade-in-target">
+          <!-- 上装飾ライン -->
+          <div class="hero__overlay-deco" aria-hidden="true">
+            <span class="hero__overlay-deco-symbol">✦ ✦ ✦</span>
+          </div>
+          <p class="hero__catch">くもり・人生敗北者の共同サークル</p>
+          <h1 class="hero__circle-name">Fabulous Collection</h1>
+          <!-- 下装飾ライン -->
+          <div class="hero__overlay-deco hero__overlay-deco--bottom" aria-hidden="true">
+            <span class="hero__overlay-deco-symbol">✦ ✦ ✦</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- ピックアップバッジ: 次回イベント決定時にコメントを外して内容を更新してください -->
+      <!--
+      <div class="hero__below fade-in-target">
+        <a href="#news" class="hero__badge">
+          <span class="hero__badge-label">NEXT EVENT</span>
+          <span class="hero__badge-event">イベント名<br><small>開催日・会場 ── スペース番号</small></span>
+          <span class="hero__badge-arrow">→</span>
+        </a>
+      </div>
+      -->
+    </section>
+
+    <!-- =============================================
+      2. News & Event（お知らせ・イベント情報）
+    ============================================= -->
+    <section id="news" class="section">
+      <div class="section__inner">
+        <div class="section__heading-block fade-in-target">
+          <p class="section__subheading">Latest information</p>
+          <h2 class="section__heading">
+            <span class="section__heading-line" aria-hidden="true">✦</span>
+            <span class="section__heading-text">News &amp; Event</span>
+            <span class="section__heading-line section__heading-line--right" aria-hidden="true">✦</span>
+          </h2>
+        </div>
+
+        <!-- 次回イベント情報ブロック: 参加決定時にコメントを外して内容を更新してください -->
+        <!--
+        <div class="event-card fade-in-target">
+          <div class="event-card__info">
+            <p class="event-card__label">NEXT EVENT</p>
+            <h3 class="event-card__name">イベント名</h3>
+            <ul class="event-card__detail">
+              <li><span>日時</span>〇年〇月〇日（〇）</li>
+              <li><span>会場</span>会場名</li>
+              <li><span>スペース</span>スペース番号</li>
+            </ul>
+          </div>
+          <div class="event-card__menu">
+            <figure
+              class="modal-trigger"
+              data-modal-src="images/oshinagaki.jpg"
+              data-modal-alt="お品書き"
+              role="button"
+              tabindex="0"
+              aria-label="お品書きを拡大表示"
+            >
+              <div class="image-placeholder">
+                <span>お品書き画像</span>
+                <small>タップで拡大</small>
+              </div>
+              <figcaption>お品書き（タップで拡大）</figcaption>
+            </figure>
+          </div>
+        </div>
+        -->
+
+        <!-- 次回イベント未定の案内 -->
+        <div class="event-tbd fade-in-target">
+          <p class="event-tbd__icon">🎀</p>
+          <p class="event-tbd__text">次回イベントは現在未定です。<br>決定次第 X でお知らせします！</p>
+          <a
+            href="https://twitter.com/fabulous__02"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="btn btn--twitter"
+          >𝕏 @fabulous__02 をフォロー</a>
+        </div>
+
+        <!-- 更新履歴リスト: 新しいものを上に追加してください -->
+        <ul class="news-list fade-in-target">
+          <li class="news-list__item">
+            <time datetime="2024-12-15">2024.12.15</time>
+            <span class="news-list__tag news-list__tag--goods">グッズ</span>
+            <!-- TODO: BOOTHに追加した商品名を入力してください -->
+            <span>BOOTHに新商品を追加しました</span>
+          </li>
+          <li class="news-list__item">
+            <time datetime="2024-10-01">2024.10.01</time>
+            <span class="news-list__tag">その他</span>
+            <span>サイトをオープンしました</span>
+          </li>
+        </ul>
+
+      </div>
+    </section>
+
+    <!-- =============================================
+      3. Manga（pixiv漫画リンク集）
+      ※ 漫画制作中のためコメントアウト中。
+         完成したらコメントを外してセクションを復活させてください。
+         その際 id="gallery" を id="manga" に戻し、
+         ドロワーメニューの href も #manga に変更してください。
+    ============================================= -->
+    <!--
+    <section id="manga" class="section section--alt">
+      <div class="section__inner">
+        <h2 class="section__heading">Manga</h2>
+        <div class="manga-grid">
+
+          <a href="https://www.pixiv.net/XXXXXXXX" target="_blank" rel="noopener noreferrer" class="manga-card fade-in-target">
+            <div class="manga-card__thumb">
+              <div class="image-placeholder"><span>サムネイル</span></div>
+              <span class="manga-card__episode">ep.01</span>
+            </div>
+            <div class="manga-card__body">
+              <h3 class="manga-card__title">第1話：タイトルをここに入れてください</h3>
+              <p class="manga-card__summary">あらすじを1〜2行で入力してください。</p>
+            </div>
+          </a>
+
+          <a href="https://www.pixiv.net/XXXXXXXX" target="_blank" rel="noopener noreferrer" class="manga-card fade-in-target">
+            <div class="manga-card__thumb">
+              <div class="image-placeholder"><span>サムネイル</span></div>
+              <span class="manga-card__episode">ep.02</span>
+            </div>
+            <div class="manga-card__body">
+              <h3 class="manga-card__title">第2話：タイトルをここに入れてください</h3>
+              <p class="manga-card__summary">あらすじを1〜2行で入力してください。</p>
+            </div>
+          </a>
+
+          <a href="https://www.pixiv.net/XXXXXXXX" target="_blank" rel="noopener noreferrer" class="manga-card fade-in-target">
+            <div class="manga-card__thumb">
+              <div class="image-placeholder"><span>サムネイル</span></div>
+              <span class="manga-card__episode">ep.03</span>
+            </div>
+            <div class="manga-card__body">
+              <h3 class="manga-card__title">第3話：タイトルをここに入れてください</h3>
+              <p class="manga-card__summary">あらすじを1〜2行で入力してください。</p>
+            </div>
+          </a>
+
+          <a href="https://www.pixiv.net/XXXXXXXX" target="_blank" rel="noopener noreferrer" class="manga-card fade-in-target">
+            <div class="manga-card__thumb">
+              <div class="image-placeholder"><span>サムネイル</span></div>
+              <span class="manga-card__episode">ep.04</span>
+            </div>
+            <div class="manga-card__body">
+              <h3 class="manga-card__title">第4話：タイトルをここに入れてください</h3>
+              <p class="manga-card__summary">あらすじを1〜2行で入力してください。</p>
+            </div>
+          </a>
+
+        </div>
+      </div>
+    </section>
+    -->
+
+    <!-- =============================================
+      3. Gallery（イラストギャラリー）
+      画像を追加するには .gallery-item ブロックをコピーするだけです。
+      タップで拡大モーダルが開きます。
+      
+      各アイテムの属性:
+        data-modal-src  … 拡大表示する画像パス（高解像度版を指定可）
+        data-modal-alt  … 拡大時の代替テキスト（作品タイトルなど）
+      
+      実画像を使う場合は .image-placeholder を削除して
+      <img src="images/gallery_01.jpg" alt="作品タイトル"> に差し替えてください。
+    ============================================= -->
+    <section id="gallery" class="section section--alt">
+      <div class="section__inner">
+        <div class="section__heading-block fade-in-target">
+          <p class="section__subheading">Illustration works</p>
+          <h2 class="section__heading">
+            <span class="section__heading-line" aria-hidden="true">✦</span>
+            <span class="section__heading-text">Gallery</span>
+            <span class="section__heading-line section__heading-line--right" aria-hidden="true">✦</span>
+          </h2>
+        </div>
+
+        <div class="gallery-grid">
+
+          <!-- ギャラリーアイテム 1 -->
+          <figure
+            class="gallery-item modal-trigger fade-in-target"
+            data-modal-src="images/gallery_01.jpg"
+            data-modal-alt="作品タイトル1"
+            role="button"
+            tabindex="0"
+            aria-label="作品タイトル1 を拡大表示"
+          >
+            <div class="gallery-item__thumb">
+              <div class="image-placeholder"><span>イラスト 1</span></div>
+            </div>
+            <figcaption class="gallery-item__caption">作品タイトル1</figcaption>
+          </figure>
+
+          <!-- ギャラリーアイテム 2 -->
+          <figure
+            class="gallery-item modal-trigger fade-in-target"
+            data-modal-src="images/gallery_02.jpg"
+            data-modal-alt="作品タイトル2"
+            role="button"
+            tabindex="0"
+            aria-label="作品タイトル2 を拡大表示"
+          >
+            <div class="gallery-item__thumb">
+              <div class="image-placeholder"><span>イラスト 2</span></div>
+            </div>
+            <figcaption class="gallery-item__caption">作品タイトル2</figcaption>
+          </figure>
+
+          <!-- ギャラリーアイテム 3 -->
+          <figure
+            class="gallery-item modal-trigger fade-in-target"
+            data-modal-src="images/gallery_03.jpg"
+            data-modal-alt="作品タイトル3"
+            role="button"
+            tabindex="0"
+            aria-label="作品タイトル3 を拡大表示"
+          >
+            <div class="gallery-item__thumb">
+              <div class="image-placeholder"><span>イラスト 3</span></div>
+            </div>
+            <figcaption class="gallery-item__caption">作品タイトル3</figcaption>
+          </figure>
+
+          <!-- ギャラリーアイテム 4 -->
+          <figure
+            class="gallery-item modal-trigger fade-in-target"
+            data-modal-src="images/gallery_04.jpg"
+            data-modal-alt="作品タイトル4"
+            role="button"
+            tabindex="0"
+            aria-label="作品タイトル4 を拡大表示"
+          >
+            <div class="gallery-item__thumb">
+              <div class="image-placeholder"><span>イラスト 4</span></div>
+            </div>
+            <figcaption class="gallery-item__caption">作品タイトル4</figcaption>
+          </figure>
+
+          <!-- ギャラリーアイテム 5 -->
+          <figure
+            class="gallery-item modal-trigger fade-in-target"
+            data-modal-src="images/gallery_05.jpg"
+            data-modal-alt="作品タイトル5"
+            role="button"
+            tabindex="0"
+            aria-label="作品タイトル5 を拡大表示"
+          >
+            <div class="gallery-item__thumb">
+              <div class="image-placeholder"><span>イラスト 5</span></div>
+            </div>
+            <figcaption class="gallery-item__caption">作品タイトル5</figcaption>
+          </figure>
+
+          <!-- ギャラリーアイテム 6 -->
+          <figure
+            class="gallery-item modal-trigger fade-in-target"
+            data-modal-src="images/gallery_06.jpg"
+            data-modal-alt="作品タイトル6"
+            role="button"
+            tabindex="0"
+            aria-label="作品タイトル6 を拡大表示"
+          >
+            <div class="gallery-item__thumb">
+              <div class="image-placeholder"><span>イラスト 6</span></div>
+            </div>
+            <figcaption class="gallery-item__caption">作品タイトル6</figcaption>
+          </figure>
+
+        </div><!-- /.gallery-grid -->
+      </div>
+    </section>
+
+    <!-- =============================================
+      4. Goods & Books（頒布物・通販案内）
+      カードを増やすには .goods-card ブロックをコピーしてください。
+    ============================================= -->
+    <section id="goods" class="section">
+      <div class="section__inner">
+        <div class="section__heading-block fade-in-target">
+          <p class="section__subheading">Goods &amp; books</p>
+          <h2 class="section__heading">
+            <span class="section__heading-line" aria-hidden="true">✦</span>
+            <span class="section__heading-text">Goods &amp; Books</span>
+            <span class="section__heading-line section__heading-line--right" aria-hidden="true">✦</span>
+          </h2>
+        </div>
+
+        <div class="goods-grid">
+
+          <!-- ── グッズ / 既刊カード ─────────────────
+            BOOTHのURLを href に設定してください。
+            画像: images/goods_01.jpg などに変更してください。
+          ──────────────────────────────────────── -->
+          <article class="goods-card fade-in-target">
+            <div class="goods-card__cover">
+              <div class="image-placeholder"><span>表紙画像</span></div>
+            </div>
+            <div class="goods-card__body">
+              <h3 class="goods-card__title">作品タイトル1</h3>
+              <ul class="goods-card__spec">
+                <li>種別：同人誌 / フルカラー</li>
+                <li>ページ数：〇〇p</li>
+                <li>価格：〇〇〇円</li>
+              </ul>
+              <a
+                href="https://fabulous-col.booth.pm/items/XXXXXXXX"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="btn btn--primary"
+              >BOOTHで購入する</a>
+            </div>
+          </article>
+
+          <!-- グッズカード 2 -->
+          <article class="goods-card fade-in-target">
+            <div class="goods-card__cover">
+              <div class="image-placeholder"><span>表紙画像</span></div>
+            </div>
+            <div class="goods-card__body">
+              <h3 class="goods-card__title">作品タイトル2</h3>
+              <ul class="goods-card__spec">
+                <li>種別：グッズ / アクリルキーホルダー</li>
+                <li>サイズ：約〇〇mm</li>
+                <li>価格：〇〇〇円</li>
+              </ul>
+              <a
+                href="https://fabulous-col.booth.pm/items/XXXXXXXX"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="btn btn--primary"
+              >BOOTHで購入する</a>
+            </div>
+          </article>
+
+          <!-- グッズカード 3 -->
+          <article class="goods-card fade-in-target">
+            <div class="goods-card__cover">
+              <div class="image-placeholder"><span>表紙画像</span></div>
+            </div>
+            <div class="goods-card__body">
+              <h3 class="goods-card__title">作品タイトル3</h3>
+              <ul class="goods-card__spec">
+                <li>種別：同人誌 / モノクロ</li>
+                <li>ページ数：〇〇p</li>
+                <li>価格：〇〇〇円</li>
+              </ul>
+              <a
+                href="https://fabulous-col.booth.pm/items/XXXXXXXX"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="btn btn--primary"
+              >BOOTHで購入する</a>
+            </div>
+          </article>
+
+        </div><!-- /.goods-grid -->
+      </div>
+    </section>
+
+    <!-- =============================================
+      5. Member（メンバー紹介）
+      カードを増やすには .member-card ブロックをコピーしてください。
+      1人の場合は .member-grid に .member-grid--solo クラスも付けると中央寄せになります。
+    ============================================= -->
+    <section id="member" class="section section--alt">
+      <div class="section__inner">
+        <div class="section__heading-block fade-in-target">
+          <p class="section__subheading">Who we are</p>
+          <h2 class="section__heading">
+            <span class="section__heading-line" aria-hidden="true">✦</span>
+            <span class="section__heading-text">Member</span>
+            <span class="section__heading-line section__heading-line--right" aria-hidden="true">✦</span>
+          </h2>
+        </div>
+
+        <div class="member-grid">
+
+          <!-- ── メンバーカード ──────────────────────
+            アイコン画像: images/member_01.jpg などに変更してください。
+            Xアカウント・pixivのリンクを更新してください。
+          ──────────────────────────────────────── -->
+          <article class="member-card fade-in-target">
+            <div class="member-card__icon">
+              <img src="images/kumori.jpg" alt="くもり">
+            </div>
+            <div class="member-card__body">
+              <h3 class="member-card__name">☁️(くもり)</h3>
+              <p class="member-card__role">企画広報 / サイト制作 / イラスト</p>
+              <p class="member-card__comment">
+                コンセプトや運用を担当。
+                <br>
+                七草にちか / 花海咲季推し
+              </p>
+              <div class="member-card__links">
+                <a
+                  href="https://twitter.com/hm04kw"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  class="btn btn--sns btn--twitter"
+                  aria-label="X（Twitter）"
+                >𝕏</a>
+                <a
+                  href="https://www.pixiv.net/users/XXXXXXXX"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  class="btn btn--sns btn--pixiv"
+                  aria-label="pixiv"
+                >pixiv</a>
+              </div>
+            </div>
+          </article>
+
+          <!-- メンバーカード 2 -->
+          <article class="member-card fade-in-target">
+            <div class="member-card__icon">
+              <img src="images/haiboku.jpg" alt="人生敗北者">
+            </div>
+            <div class="member-card__body">
+              <h3 class="member-card__name">人生敗北者</h3>
+              <p class="member-card__role">デザイン / ぬい服制作 / イラスト</p>
+              <p class="member-card__comment">
+                縫い物やファッションデザインを担当。
+                <br>
+                緋田美琴 / 姫崎莉波推し
+              </p>
+              <div class="member-card__links">
+                <a
+                  href="https://twitter.com/kuso_no_souutsu"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  class="btn btn--sns btn--twitter"
+                  aria-label="X（Twitter）"
+                >𝕏</a>
+                <a
+                  href="https://www.pixiv.net/users/XXXXXXXX"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  class="btn btn--sns btn--pixiv"
+                  aria-label="pixiv"
+                >pixiv</a>
+              </div>
+            </div>
+          </article>
+
+        </div><!-- /.member-grid -->
+      </div>
+    </section>
+
+    <!-- =============================================
+      6. Contact & SNS
+    ============================================= -->
+    <section id="contact" class="section">
+      <div class="section__inner section__inner--narrow">
+        <div class="section__heading-block fade-in-target">
+          <p class="section__subheading">Get in touch</p>
+          <h2 class="section__heading">
+            <span class="section__heading-line" aria-hidden="true">✦</span>
+            <span class="section__heading-text">Contact <span class="heading-amp">&amp;</span> SNS</span>
+            <span class="section__heading-line section__heading-line--right" aria-hidden="true">✦</span>
+          </h2>
+        </div>
+
+        <p class="contact__lead fade-in-target">
+          サークルの最新情報はXで発信しています。<br>
+          感想・ご連絡はお気軽にどうぞ！
+        </p>
+
+        <!-- SNS リンクボタン群 -->
+        <div class="contact__buttons fade-in-target">
+
+          <!-- Xフォローボタン: href のアカウント名を更新してください -->
+          <a
+            href="https://twitter.com/fabulous__02"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="btn btn--large btn--twitter"
+          >𝕏をフォローする</a>
+
+          <!-- マシュマロ: URLを更新してください -->
+          <a
+            href="https://marshmallow-qa.com/your_account"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="btn btn--large btn--contact"
+          >💌 マシュマロで感想を送る</a>
+
+          <!-- Wavebox を使う場合はこちらのコメントを外して URL を更新してください -->
+          <!--
+          <a
+            href="https://wavebox.me/wave/XXXXXXXX/"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="btn btn--large btn--contact"
+          >📬 Wavebox で連絡する</a>
+          -->
+
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- =============================================
+    Footer
+  ============================================= -->
+  <footer class="footer">
+    <div class="footer__inner">
+
+      <!-- 注意書き: 必要に応じてテキストを変更してください -->
+      <div class="footer__notice">
+        <p>当サイトおよびサークル作品の無断転載・無断使用・AI学習への利用を禁止します。</p>
+      </div>
+
+      <a
+        href="https://fabulous-col.booth.pm/"
+        target="_blank"
+        rel="noopener noreferrer"
+        class="footer__booth-link"
+      >通販はBOOTHにて → fabulous-col.booth.pm</a>
+
+      <!-- コピーライト: 年を変更してください -->
+      <p class="footer__copy">&copy; 2026 Fabulous Collection</p>
+
+    </div>
+  </footer>
+
+  <!-- =============================================
+    モーダル（画像拡大表示）
+    js/main.js が .modal-trigger クリック時に操作します。
+  ============================================= -->
+  <div id="modal" class="modal" aria-hidden="true" role="dialog" aria-modal="true" aria-label="画像拡大表示">
+    <div class="modal__backdrop" id="modal-backdrop"></div>
+    <div class="modal__content">
+      <button class="modal__close" id="modal-close" aria-label="閉じる">&times;</button>
+      <img id="modal-img" src="" alt="" class="modal__img">
+    </div>
+  </div>
+
+  <script src="js/main.js"></script>
+</body>
+</html>
