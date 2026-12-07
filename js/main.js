@@ -315,24 +315,27 @@ function closeModal() {
   }, 300);
 }
 
-// .modal-trigger 要素のイベント登録（将来的に動的追加される場合は委譲に変更）
-document.querySelectorAll('.modal-trigger').forEach((trigger) => {
-  // クリックで開く
-  trigger.addEventListener('click', () => {
+// クリック・キー操作をdocument側で委譲して受け取る
+// （fetchで動的生成されたカードにも対応）
+document.addEventListener('click', (e) => {
+  const trigger = e.target.closest('.modal-trigger');
+  if (trigger) {
     const src = trigger.dataset.modalSrc;
     const alt = trigger.dataset.modalAlt;
     if (src) openModal(src, alt);
-  });
+  }
+});
 
-  // Enter / Space キーで開く（tabindex="0" の要素向け）
-  trigger.addEventListener('keydown', (e) => {
-    if (e.key === 'Enter' || e.key === ' ') {
+document.addEventListener('keydown', (e) => {
+  if (e.key === 'Enter' || e.key === ' ') {
+    const trigger = e.target.closest('.modal-trigger');
+    if (trigger) {
       e.preventDefault();
       const src = trigger.dataset.modalSrc;
       const alt = trigger.dataset.modalAlt;
       if (src) openModal(src, alt);
     }
-  });
+  }
 });
 
 // 閉じるボタン
