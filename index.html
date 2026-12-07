@@ -285,99 +285,13 @@
           </h2>
         </div>
 
-        <div class="gallery-grid">
+        <!-- ギャラリーグリッド: JS が data/gallery.json から先頭4件を生成します -->
+        <div class="gallery-grid" id="gallery-grid"></div>
 
-          <!-- ギャラリーアイテム 1 -->
-          <figure
-            class="gallery-item modal-trigger fade-in-target"
-            data-modal-src="images/gallery_01.jpg"
-            data-modal-alt="作品タイトル1"
-            role="button"
-            tabindex="0"
-            aria-label="作品タイトル1 を拡大表示"
-          >
-            <div class="gallery-item__thumb">
-              <div class="image-placeholder"><span>イラスト 1</span></div>
-            </div>
-            <figcaption class="gallery-item__caption">作品タイトル1</figcaption>
-          </figure>
-
-          <!-- ギャラリーアイテム 2 -->
-          <figure
-            class="gallery-item modal-trigger fade-in-target"
-            data-modal-src="images/gallery_02.jpg"
-            data-modal-alt="作品タイトル2"
-            role="button"
-            tabindex="0"
-            aria-label="作品タイトル2 を拡大表示"
-          >
-            <div class="gallery-item__thumb">
-              <div class="image-placeholder"><span>イラスト 2</span></div>
-            </div>
-            <figcaption class="gallery-item__caption">作品タイトル2</figcaption>
-          </figure>
-
-          <!-- ギャラリーアイテム 3 -->
-          <figure
-            class="gallery-item modal-trigger fade-in-target"
-            data-modal-src="images/gallery_03.jpg"
-            data-modal-alt="作品タイトル3"
-            role="button"
-            tabindex="0"
-            aria-label="作品タイトル3 を拡大表示"
-          >
-            <div class="gallery-item__thumb">
-              <div class="image-placeholder"><span>イラスト 3</span></div>
-            </div>
-            <figcaption class="gallery-item__caption">作品タイトル3</figcaption>
-          </figure>
-
-          <!-- ギャラリーアイテム 4 -->
-          <figure
-            class="gallery-item modal-trigger fade-in-target"
-            data-modal-src="images/gallery_04.jpg"
-            data-modal-alt="作品タイトル4"
-            role="button"
-            tabindex="0"
-            aria-label="作品タイトル4 を拡大表示"
-          >
-            <div class="gallery-item__thumb">
-              <div class="image-placeholder"><span>イラスト 4</span></div>
-            </div>
-            <figcaption class="gallery-item__caption">作品タイトル4</figcaption>
-          </figure>
-
-          <!-- ギャラリーアイテム 5 -->
-          <figure
-            class="gallery-item modal-trigger fade-in-target"
-            data-modal-src="images/gallery_05.jpg"
-            data-modal-alt="作品タイトル5"
-            role="button"
-            tabindex="0"
-            aria-label="作品タイトル5 を拡大表示"
-          >
-            <div class="gallery-item__thumb">
-              <div class="image-placeholder"><span>イラスト 5</span></div>
-            </div>
-            <figcaption class="gallery-item__caption">作品タイトル5</figcaption>
-          </figure>
-
-          <!-- ギャラリーアイテム 6 -->
-          <figure
-            class="gallery-item modal-trigger fade-in-target"
-            data-modal-src="images/gallery_06.jpg"
-            data-modal-alt="作品タイトル6"
-            role="button"
-            tabindex="0"
-            aria-label="作品タイトル6 を拡大表示"
-          >
-            <div class="gallery-item__thumb">
-              <div class="image-placeholder"><span>イラスト 6</span></div>
-            </div>
-            <figcaption class="gallery-item__caption">作品タイトル6</figcaption>
-          </figure>
-
-        </div><!-- /.gallery-grid -->
+        <!-- More ボタン -->
+        <div class="section__more fade-in-target">
+          <a href="gallery.html" class="btn btn--more">View All Gallery →</a>
+        </div>
       </div>
     </section>
 
@@ -396,75 +310,13 @@
           </h2>
         </div>
 
-        <div class="goods-grid">
+        <!-- グッズグリッド: JS が data/goods.json から先頭3件を生成します -->
+        <div class="goods-grid" id="goods-grid"></div>
 
-          <!-- ── グッズ / 既刊カード ─────────────────
-            BOOTHのURLを href に設定してください。
-            画像: images/goods_01.jpg などに変更してください。
-          ──────────────────────────────────────── -->
-          <article class="goods-card fade-in-target">
-            <div class="goods-card__cover">
-              <div class="image-placeholder"><span>表紙画像</span></div>
-            </div>
-            <div class="goods-card__body">
-              <h3 class="goods-card__title">作品タイトル1</h3>
-              <ul class="goods-card__spec">
-                <li>種別：同人誌 / フルカラー</li>
-                <li>ページ数：〇〇p</li>
-                <li>価格：〇〇〇円</li>
-              </ul>
-              <a
-                href="https://fabulous-col.booth.pm/items/XXXXXXXX"
-                target="_blank"
-                rel="noopener noreferrer"
-                class="btn btn--primary"
-              >BOOTHで購入する</a>
-            </div>
-          </article>
-
-          <!-- グッズカード 2 -->
-          <article class="goods-card fade-in-target">
-            <div class="goods-card__cover">
-              <div class="image-placeholder"><span>表紙画像</span></div>
-            </div>
-            <div class="goods-card__body">
-              <h3 class="goods-card__title">作品タイトル2</h3>
-              <ul class="goods-card__spec">
-                <li>種別：グッズ / アクリルキーホルダー</li>
-                <li>サイズ：約〇〇mm</li>
-                <li>価格：〇〇〇円</li>
-              </ul>
-              <a
-                href="https://fabulous-col.booth.pm/items/XXXXXXXX"
-                target="_blank"
-                rel="noopener noreferrer"
-                class="btn btn--primary"
-              >BOOTHで購入する</a>
-            </div>
-          </article>
-
-          <!-- グッズカード 3 -->
-          <article class="goods-card fade-in-target">
-            <div class="goods-card__cover">
-              <div class="image-placeholder"><span>表紙画像</span></div>
-            </div>
-            <div class="goods-card__body">
-              <h3 class="goods-card__title">作品タイトル3</h3>
-              <ul class="goods-card__spec">
-                <li>種別：同人誌 / モノクロ</li>
-                <li>ページ数：〇〇p</li>
-                <li>価格：〇〇〇円</li>
-              </ul>
-              <a
-                href="https://fabulous-col.booth.pm/items/XXXXXXXX"
-                target="_blank"
-                rel="noopener noreferrer"
-                class="btn btn--primary"
-              >BOOTHで購入する</a>
-            </div>
-          </article>
-
-        </div><!-- /.goods-grid -->
+        <!-- More ボタン -->
+        <div class="section__more fade-in-target">
+          <a href="goods.html" class="btn btn--more">View All Goods →</a>
+        </div>
       </div>
     </section>
 
