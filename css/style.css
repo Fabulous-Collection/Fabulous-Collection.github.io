@@ -165,7 +165,7 @@ ul, ol {
 
 .loading-circle-name {
   font-family: var(--font-en);
-  font-size: clamp(1.6rem, 6vw, 2.6rem);
+  font-size: clamp(1.0rem, 6vw, 1.0rem);
   font-weight: 600;
   letter-spacing: 0.18em;
   color: var(--color-text);
