@@ -1,0 +1,32 @@
+[
+  {
+    "title": "作品タイトル1",
+    "image": "images/sugar.png",
+    "specs": ["黒×ピンクテーマの13名による合同誌 / フルカラー", "28p", "￥1,000"],
+    "url":   "https://fabulous-col.booth.pm/items/9168915"
+  },
+  {
+    "title": "作品タイトル2",
+    "image": "images/goods_02.jpg",
+    "specs": ["種別：グッズ / アクリルキーホルダー", "サイズ：約〇〇mm", "価格：〇〇〇円"],
+    "url":   "https://fabulous-col.booth.pm/items/XXXXXXXX"
+  },
+  {
+    "title": "作品タイトル3",
+    "image": "images/goods_03.jpg",
+    "specs": ["種別：同人誌 / モノクロ", "ページ数：〇〇p", "価格：〇〇〇円"],
+    "url":   "https://fabulous-col.booth.pm/items/XXXXXXXX"
+  },
+  {
+    "title": "作品タイトル4",
+    "image": "images/goods_04.jpg",
+    "specs": ["種別：グッズ / 缶バッジ", "サイズ：約57mm", "価格：〇〇〇円"],
+    "url":   "https://fabulous-col.booth.pm/items/XXXXXXXX"
+  },
+  {
+    "title": "作品タイトル5",
+    "image": "images/goods_05.jpg",
+    "specs": ["種別：同人誌 / フルカラー", "ページ数：〇〇p", "価格：〇〇〇円"],
+    "url":   "https://fabulous-col.booth.pm/items/XXXXXXXX"
+  }
+]
