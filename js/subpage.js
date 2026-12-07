@@ -3,48 +3,18 @@
 /* =====================================================
   subpage.js — gallery.html / goods.html 共通スクリプト
 
-  - テーマ切り替え（main.js と同じロジック）
+  - トップページで選んだテーマを復元（切り替えボタンは持たない）
   - JSONからカードを生成
-  - ギャラリーページのみ モーダルも起動
+  - ギャラリーページのみモーダルも起動
 ===================================================== */
 
 /* ─────────────────────────────────────────
-  1. テーマ切り替え（localStorage で記憶）
+  1. テーマ復元（localStorage の値を読むだけ）
 ───────────────────────────────────────── */
-const themeBtn    = document.getElementById('theme-btn');
-const html        = document.documentElement;
 const STORAGE_KEY = 'fc-theme';
-
-function applyTheme(theme) {
-  if (theme === 'dark') {
-    html.setAttribute('data-theme', 'dark');
-  } else {
-    html.removeAttribute('data-theme');
-  }
-  if (themeBtn) {
-    themeBtn.setAttribute('aria-label',
-      theme === 'dark' ? 'ライトモードに切り替える' : 'ダークモードに切り替える'
-    );
-  }
-}
-
-function initTheme() {
-  const saved = localStorage.getItem(STORAGE_KEY);
-  if (saved) {
-    applyTheme(saved);
-  } else if (window.matchMedia('(prefers-color-scheme: dark)').matches) {
-    applyTheme('dark');
-  }
-}
-
-initTheme();
-
-if (themeBtn) {
-  themeBtn.addEventListener('click', () => {
-    const next = html.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
-    applyTheme(next);
-    localStorage.setItem(STORAGE_KEY, next);
-  });
+const saved = localStorage.getItem(STORAGE_KEY);
+if (saved === 'dark') {
+  document.documentElement.setAttribute('data-theme', 'dark');
 }
 
 

@@ -2,29 +2,14 @@
   subpage.css — gallery.html / goods.html 共通スタイル
 ===================================================== */
 
-/* ページ全体の余白 */
-.subpage-main {
-  width: 90%;
-  max-width: 900px;
-  margin-inline: auto;
-  padding-block: clamp(60px, 10vw, 100px);
+/* ページ全体レイアウト: ボタン → main が縦に積まれるよう flex にする */
+body {
+  display: flex;
+  flex-direction: column;
 }
 
-/* 見出しブロック */
-.subpage-header {
-  margin-bottom: clamp(32px, 6vw, 56px);
-}
-
-.subpage-header .section__subheading {
-  margin-bottom: 4px;
-}
-
-/* 戻るボタン */
+/* 戻るボタン: ページ最上部に通常フローで配置 */
 .subpage-back {
-  position: fixed;
-  top: 20px;
-  left: 20px;
-  z-index: 1100;
   display: inline-flex;
   align-items: center;
   gap: 6px;
@@ -36,10 +21,13 @@
   background: var(--color-bg-card);
   border: 1px solid var(--color-border);
   border-radius: 100px;
-  padding: 8px 16px;
+  padding: 8px 18px;
+  margin: 20px 0 0 20px;
   box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
   transition: color 0.2s, border-color 0.2s, transform 0.2s;
   text-decoration: none;
+  /* ブロック要素として確実に1行占有させる */
+  width: fit-content;
 }
 
 .subpage-back:hover {
@@ -48,4 +36,19 @@
   transform: translateX(-2px);
 }
 
-/* テーマボタンはサブページでは right:20px のみ（左にBackがあるため） */
+/* メインコンテンツ */
+.subpage-main {
+  width: 90%;
+  max-width: 900px;
+  margin-inline: auto;
+  padding-block: clamp(48px, 8vw, 72px) clamp(60px, 10vw, 100px);
+}
+
+/* 見出しブロック */
+.subpage-header {
+  margin-bottom: clamp(28px, 5vw, 48px);
+}
+
+.subpage-header .section__subheading {
+  margin-bottom: 4px;
+}
