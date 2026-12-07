@@ -19,81 +19,54 @@ if (saved === 'dark') {
 
 
 /* ─────────────────────────────────────────
-  2. ギャラリーカード生成
-  data/gallery.json を読み込み #gallery-grid に挿入する
+  2. ギャラリーカード生成（全件）
 ───────────────────────────────────────── */
 const galleryGrid = document.getElementById('gallery-grid');
 
 if (galleryGrid) {
-  fetch('data/gallery.json')
-    .then(r => r.json())
-    .then(items => {
-      items.forEach(item => {
-        const fig = document.createElement('figure');
-        fig.className = 'gallery-item modal-trigger';
-        fig.dataset.modalSrc = item.src;
-        fig.dataset.modalAlt = item.title;
-        fig.setAttribute('role', 'button');
-        fig.setAttribute('tabindex', '0');
-        fig.setAttribute('aria-label', `${item.title} を拡大表示`);
-
-        fig.innerHTML = `
-          <div class="gallery-item__thumb">
-            <img src="${item.src}" alt="${item.title}" loading="lazy">
-          </div>
-          <figcaption class="gallery-item__caption">${item.title}</figcaption>
-        `;
-
-        galleryGrid.appendChild(fig);
-      });
-
-      // カード生成後にモーダルを初期化
-      initModal();
-    })
-    .catch(() => {
-      galleryGrid.innerHTML = '<p style="color:var(--color-text-sub)">読み込みに失敗しました。</p>';
-    });
+  GALLERY_DATA.forEach(item => {
+    const fig = document.createElement('figure');
+    fig.className = 'gallery-item modal-trigger';
+    fig.dataset.modalSrc = item.src;
+    fig.dataset.modalAlt = item.title;
+    fig.setAttribute('role', 'button');
+    fig.setAttribute('tabindex', '0');
+    fig.setAttribute('aria-label', `${item.title} を拡大表示`);
+    fig.innerHTML = `
+      <div class="gallery-item__thumb">
+        <img src="${item.src}" alt="${item.title}" loading="lazy">
+      </div>
+      <figcaption class="gallery-item__caption">${item.title}</figcaption>
+    `;
+    galleryGrid.appendChild(fig);
+  });
+  initModal();
 }
 
 
 /* ─────────────────────────────────────────
-  3. グッズカード生成
-  data/goods.json を読み込み #goods-grid に挿入する
+  3. グッズカード生成（全件）
 ───────────────────────────────────────── */
 const goodsGrid = document.getElementById('goods-grid');
 
 if (goodsGrid) {
-  fetch('data/goods.json')
-    .then(r => r.json())
-    .then(items => {
-      items.forEach(item => {
-        const specsHtml = item.specs.map(s => `<li>${s}</li>`).join('');
-
-        const article = document.createElement('article');
-        article.className = 'goods-card';
-
-        article.innerHTML = `
-          <div class="goods-card__cover">
-            <img src="${item.image}" alt="${item.title}" loading="lazy">
-          </div>
-          <div class="goods-card__body">
-            <h2 class="goods-card__title">${item.title}</h2>
-            <ul class="goods-card__spec">${specsHtml}</ul>
-            <a
-              href="${item.url}"
-              target="_blank"
-              rel="noopener noreferrer"
-              class="btn btn--primary"
-            >BOOTHで購入する</a>
-          </div>
-        `;
-
-        goodsGrid.appendChild(article);
-      });
-    })
-    .catch(() => {
-      goodsGrid.innerHTML = '<p style="color:var(--color-text-sub)">読み込みに失敗しました。</p>';
-    });
+  GOODS_DATA.forEach(item => {
+    const specsHtml = item.specs.map(s => `<li>${s}</li>`).join('');
+    const article = document.createElement('article');
+    article.className = 'goods-card';
+    article.innerHTML = `
+      <div class="goods-card__cover">
+        <img src="${item.image}" alt="${item.title}" loading="lazy">
+      </div>
+      <div class="goods-card__body">
+        <h2 class="goods-card__title">${item.title}</h2>
+        <ul class="goods-card__spec">${specsHtml}</ul>
+        <a href="${item.url}" target="_blank" rel="noopener noreferrer"
+           class="btn btn--primary">BOOTHで購入する</a>
+      </div>
+    `;
+    goodsGrid.appendChild(article);
+  });
 }
 
 

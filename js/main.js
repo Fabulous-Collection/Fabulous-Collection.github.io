@@ -215,33 +215,20 @@ const galleryGrid = document.getElementById('gallery-grid');
 const goodsGrid   = document.getElementById('goods-grid');
 
 if (galleryGrid) {
-  fetch('data/gallery.json')
-    .then(r => r.json())
-    .then(items => {
-      items.slice(0, 4).forEach(item => {
-        const card = createGalleryCard(item);
-        galleryGrid.appendChild(card);
-        fadeObserver.observe(card);   // フェードイン対象に追加
-      });
-    })
-    .catch(() => {
-      galleryGrid.innerHTML = '<p style="color:var(--color-text-sub);padding:1rem">読み込みに失敗しました。</p>';
-    });
+  GALLERY_DATA.slice(0, 6).forEach((item, index) => {
+    const card = createGalleryCard(item);
+    if (index >= 4) card.classList.add('gallery-item--pc-only');
+    galleryGrid.appendChild(card);
+    fadeObserver.observe(card);
+  });
 }
 
 if (goodsGrid) {
-  fetch('data/goods.json')
-    .then(r => r.json())
-    .then(items => {
-      items.slice(0, 3).forEach(item => {
-        const card = createGoodsCard(item);
-        goodsGrid.appendChild(card);
-        fadeObserver.observe(card);
-      });
-    })
-    .catch(() => {
-      goodsGrid.innerHTML = '<p style="color:var(--color-text-sub);padding:1rem">読み込みに失敗しました。</p>';
-    });
+  GOODS_DATA.slice(0, 3).forEach(item => {
+    const card = createGoodsCard(item);
+    goodsGrid.appendChild(card);
+    fadeObserver.observe(card);
+  });
 }
 
 
