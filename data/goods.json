@@ -18,15 +18,15 @@
     "url":   "https://fabulous-col.booth.pm/items/9168842"
   },
   {
+    "title": "りなまおアクスタ",
+    "image": "images/rinamao.jpeg",
+    "specs": ["アクリルスタンド", "90mm×135㎜", "￥1,000"],
+    "url":   "https://fabulous-col.booth.pm/items/8557069"
+  },
+  {
     "title": "透明ポストカード",
     "image": "images/poska.jpeg",
     "specs": ["￥200"],
     "url":   "https://fabulous-col.booth.pm/items/8557060"
-  },
-  {
-    "title": "作品タイトル5",
-    "image": "images/goods_05.jpg",
-    "specs": ["種別：同人誌 / フルカラー", "ページ数：〇〇p", "価格：〇〇〇円"],
-    "url":   "https://fabulous-col.booth.pm/items/XXXXXXXX"
   }
 ]
