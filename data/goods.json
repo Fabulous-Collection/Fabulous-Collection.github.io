@@ -1,27 +1,27 @@
 [
   {
-    "title": "作品タイトル1",
+    "title": "Sugar Berry",
     "image": "images/sugar.png",
     "specs": ["黒×ピンクテーマの13名による合同誌 / フルカラー", "28p", "￥1,000"],
     "url":   "https://fabulous-col.booth.pm/items/9168915"
   },
   {
-    "title": "作品タイトル2",
-    "image": "images/goods_02.jpg",
-    "specs": ["種別：グッズ / アクリルキーホルダー", "サイズ：約〇〇mm", "価格：〇〇〇円"],
-    "url":   "https://fabulous-col.booth.pm/items/XXXXXXXX"
+    "title": "めいふゆアクスタ",
+    "image": "images/meihuyu.png",
+    "specs": ["アクリルスタンド", "110mm×170㎜", "￥1,000"],
+    "url":   "https://fabulous-col.booth.pm/items/9168273"
   },
   {
-    "title": "作品タイトル3",
-    "image": "images/goods_03.jpg",
-    "specs": ["種別：同人誌 / モノクロ", "ページ数：〇〇p", "価格：〇〇〇円"],
-    "url":   "https://fabulous-col.booth.pm/items/XXXXXXXX"
+    "title": "ぬい服",
+    "image": "images/nui.jpg",
+    "specs": ["ちびぐるみサイズ", "￥1,500"],
+    "url":   "https://fabulous-col.booth.pm/items/9168842"
   },
   {
-    "title": "作品タイトル4",
-    "image": "images/goods_04.jpg",
-    "specs": ["種別：グッズ / 缶バッジ", "サイズ：約57mm", "価格：〇〇〇円"],
-    "url":   "https://fabulous-col.booth.pm/items/XXXXXXXX"
+    "title": "透明ポストカード",
+    "image": "images/poska.jpeg",
+    "specs": ["￥200"],
+    "url":   "https://fabulous-col.booth.pm/items/8557060"
   },
   {
     "title": "作品タイトル5",
