@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Omikuji | Fabulous Collection</title>
+  <meta name="robots" content="noindex, nofollow">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;600&family=Petit+Formal+Script&family=Montserrat:wght@400;600;700&family=Zen+Kaku+Gothic+New:wght@400;500;700&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/omikuji.css">
+</head>
+<body>
+
+  <!-- ===================================================
+    テーマ切り替えボタン（右上固定）
+  =================================================== -->
+  <button id="theme-btn" class="theme-btn" aria-label="テーマを切り替える" title="テーマ切り替え">
+    <span class="theme-btn__dot" aria-hidden="true"></span>
+  </button>
+
+  <!-- ===================================================
+    ハンバーガーメニューボタン（右上固定）
+  =================================================== -->
+  <button id="menu-btn" class="menu-btn" aria-label="メニューを開く" aria-expanded="false" aria-controls="drawer">
+    <span class="menu-btn__line"></span>
+    <span class="menu-btn__line"></span>
+    <span class="menu-btn__line"></span>
+  </button>
+
+  <!-- ===================================================
+    ドロワーメニュー
+  =================================================== -->
+  <nav id="drawer" class="drawer" aria-hidden="true">
+    <ul class="drawer__list">
+      <li><a href="index.html"          class="drawer__link">Top</a></li>
+      <li><a href="index.html#news"     class="drawer__link">News &amp; Event</a></li>
+      <li><a href="index.html#gallery"  class="drawer__link">Gallery</a></li>
+      <li><a href="index.html#goods"    class="drawer__link">Goods</a></li>
+      <li><a href="index.html#member"   class="drawer__link">Member</a></li>
+      <li><a href="index.html#contact"  class="drawer__link">Contact</a></li>
+      <li><a href="omikuji.html"        class="drawer__link drawer__link--accent">✦ Omikuji</a></li>
+    </ul>
+  </nav>
+  <div id="drawer-overlay" class="drawer-overlay" aria-hidden="true"></div>
+
+  <!-- ===================================================
+    メインコンテンツ
+  =================================================== -->
+  <main class="omikuji-main">
+
+    <!-- ページ見出し -->
+    <header class="omikuji-header">
+      <p class="section__subheading">draw your fortune</p>
+      <h1 class="section__heading">
+        <span class="section__heading-line" aria-hidden="true">✦</span>
+        <span class="section__heading-text">Omikuji</span>
+        <span class="section__heading-line section__heading-line--right" aria-hidden="true">✦</span>
+      </h1>
+    </header>
+
+    <!-- ===================================================
+      カードステージ
+      .omikuji-stage に .is-flipping / .is-done を JS が付与
+    =================================================== -->
+    <div class="omikuji-stage" id="omikuji-stage" aria-live="polite">
+
+      <!-- 待機カード（表） -->
+      <div class="omikuji-card" id="omikuji-card">
+        <div class="omikuji-card__inner">
+
+          <!-- 表面（待機時に見える面） -->
+          <div class="omikuji-card__front" aria-hidden="true">
+            <div class="omikuji-card__ornament omikuji-card__ornament--top">✦ ── ✦</div>
+            <p class="omikuji-card__script">Fabulous</p>
+            <p class="omikuji-card__script omikuji-card__script--sub">Collection</p>
+            <div class="omikuji-card__crest" aria-hidden="true">❧</div>
+            <div class="omikuji-card__ornament omikuji-card__ornament--bottom">✦ ── ✦</div>
+          </div>
+
+          <!-- 裏面（結果が表示される面） -->
+          <div class="omikuji-card__back" aria-hidden="true">
+            <div class="omikuji-card__ornament omikuji-card__ornament--top">✦ ── ✦</div>
+            <p class="omikuji-result__grade" id="result-grade">大吉</p>
+            <div class="omikuji-result__divider" aria-hidden="true">── ✦ ──</div>
+            <p class="omikuji-result__message" id="result-message">メッセージ</p>
+            <p class="omikuji-result__lucky-label">Lucky Item</p>
+            <p class="omikuji-result__lucky" id="result-lucky">ラッキーアイテム</p>
+            <div class="omikuji-card__ornament omikuji-card__ornament--bottom">✦ ── ✦</div>
+          </div>
+
+        </div>
+      </div><!-- /.omikuji-card -->
+
+    </div><!-- /.omikuji-stage -->
+
+    <!-- ===================================================
+      ボタン群
+    =================================================== -->
+    <!-- 待機時ボタン -->
+    <div class="omikuji-actions" id="actions-draw">
+      <button class="btn omikuji-btn" id="draw-btn">おみくじを引く</button>
+    </div>
+
+    <!-- 結果表示後ボタン（初期は非表示） -->
+    <div class="omikuji-actions omikuji-actions--result" id="actions-result" hidden>
+      <a  id="tweet-btn"
+          href="#"
+          target="_blank"
+          rel="noopener noreferrer"
+          class="btn omikuji-btn omikuji-btn--tweet"
+      >𝕏 結果をポストする</a>
+      <button class="btn omikuji-btn omikuji-btn--retry" id="retry-btn">もう一度引く</button>
+    </div>
+
+  </main>
+
+  <script src="js/omikuji.js"></script>
+</body>
+</html>

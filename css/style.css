@@ -390,6 +390,12 @@ body {
   padding-left: 8px;
 }
 
+/* おみくじリンク専用：ピンクのイタリック体 */
+.drawer__link--accent {
+  color: var(--color-accent);
+  font-style: italic;
+}
+
 /* 背後暗幕 */
 .drawer-overlay {
   position: fixed;
