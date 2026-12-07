@@ -1413,6 +1413,13 @@ body {
   background: linear-gradient(135deg, #2a1520 0%, #3d2530 100%);
 }
 
+/* スマホ（559px以下）では5・6枚目を非表示 */
+@media (max-width: 559px) {
+  .gallery-item--pc-only {
+    display: none;
+  }
+}
+
 /* 丸型（メンバーアイコン用） */
 .image-placeholder--circle {
   border-radius: 50%;
