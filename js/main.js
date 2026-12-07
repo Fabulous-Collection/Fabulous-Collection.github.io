@@ -5,8 +5,9 @@
  *  1. ローディングオーバーレイ
  *  2. テーマ切り替え（ライト / ダーク）
  *  3. ハンバーガーボタン ＆ ドロワーメニュー
- *  4. スクロールフェードイン（IntersectionObserver）
- *  5. 画像拡大モーダル
+ *  4. トップページ用カード生成（Gallery 4件 / Goods 3件）
+ *  5. スクロールフェードイン（IntersectionObserver）
+ *  6. 画像拡大モーダル
  */
 
 'use strict';
@@ -164,7 +165,88 @@ document.addEventListener('keydown', (e) => {
 
 
 /* =====================================================
-  4. スクロールフェードイン（IntersectionObserver）
+  4. トップページ用カード生成
+  
+  data/gallery.json → 先頭4件を #gallery-grid へ
+  data/goods.json   → 先頭3件を #goods-grid へ
+  
+  カードはフェードイン対象（fade-in-target）として挿入し、
+  IntersectionObserver に追加登録します。
+===================================================== */
+
+/** ギャラリーカードを1件生成して返す */
+function createGalleryCard(item) {
+  const fig = document.createElement('figure');
+  fig.className = 'gallery-item modal-trigger fade-in-target';
+  fig.dataset.modalSrc = item.src;
+  fig.dataset.modalAlt = item.title;
+  fig.setAttribute('role', 'button');
+  fig.setAttribute('tabindex', '0');
+  fig.setAttribute('aria-label', `${item.title} を拡大表示`);
+  fig.innerHTML = `
+    <div class="gallery-item__thumb">
+      <img src="${item.src}" alt="${item.title}" loading="lazy">
+    </div>
+    <figcaption class="gallery-item__caption">${item.title}</figcaption>
+  `;
+  return fig;
+}
+
+/** グッズカードを1件生成して返す */
+function createGoodsCard(item) {
+  const specsHtml = item.specs.map(s => `<li>${s}</li>`).join('');
+  const article = document.createElement('article');
+  article.className = 'goods-card fade-in-target';
+  article.innerHTML = `
+    <div class="goods-card__cover">
+      <img src="${item.image}" alt="${item.title}" loading="lazy">
+    </div>
+    <div class="goods-card__body">
+      <h3 class="goods-card__title">${item.title}</h3>
+      <ul class="goods-card__spec">${specsHtml}</ul>
+      <a href="${item.url}" target="_blank" rel="noopener noreferrer"
+         class="btn btn--primary">BOOTHで購入する</a>
+    </div>
+  `;
+  return article;
+}
+
+const galleryGrid = document.getElementById('gallery-grid');
+const goodsGrid   = document.getElementById('goods-grid');
+
+if (galleryGrid) {
+  fetch('data/gallery.json')
+    .then(r => r.json())
+    .then(items => {
+      items.slice(0, 4).forEach(item => {
+        const card = createGalleryCard(item);
+        galleryGrid.appendChild(card);
+        fadeObserver.observe(card);   // フェードイン対象に追加
+      });
+    })
+    .catch(() => {
+      galleryGrid.innerHTML = '<p style="color:var(--color-text-sub);padding:1rem">読み込みに失敗しました。</p>';
+    });
+}
+
+if (goodsGrid) {
+  fetch('data/goods.json')
+    .then(r => r.json())
+    .then(items => {
+      items.slice(0, 3).forEach(item => {
+        const card = createGoodsCard(item);
+        goodsGrid.appendChild(card);
+        fadeObserver.observe(card);
+      });
+    })
+    .catch(() => {
+      goodsGrid.innerHTML = '<p style="color:var(--color-text-sub);padding:1rem">読み込みに失敗しました。</p>';
+    });
+}
+
+
+/* =====================================================
+  5. スクロールフェードイン（IntersectionObserver）
   
   .fade-in-target クラスを持つ要素が画面内に入ると
   .is-visible が付与されてフェードインします。
