@@ -13,46 +13,141 @@
 ===================================================== */
 
 const FORTUNES = [
+  /* ───── 大吉 ───── */
   {
     grade:   '大吉',
     message: '全力で走り抜けた先に、\nあなただけの輝きが待っている。',
     lucky:   'ピンクのリボン',
-    weight:  15,
+    weight:  5,
     rare:    false,
   },
+  {
+    grade:   '大吉',
+    message: '信じて進んだ道が、\n今日、花を咲かせる。',
+    lucky:   '好きな曲のサビ',
+    weight:  5,
+    rare:    false,
+  },
+  {
+    grade:   '大吉',
+    message: 'あなたの笑顔が、\n誰かの一日を救っている。',
+    lucky:   '鏡の前の自分',
+    weight:  5,
+    rare:    false,
+  },
+
+  /* ───── 中吉 ───── */
   {
     grade:   '中吉',
     message: '丁寧に積み重ねた日々が、\nそっとあなたを押し上げてくれる。',
     lucky:   '白いノート',
-    weight:  25,
+    weight:  8,
     rare:    false,
   },
+  {
+    grade:   '中吉',
+    message: '迷ったときは、\n直感を信じてみて。たいてい正しい。',
+    lucky:   '新しい文房具',
+    weight:  8,
+    rare:    false,
+  },
+  {
+    grade:   '中吉',
+    message: '誰かに連絡してみると、\n思わぬ嬉しいことが起こりそう。',
+    lucky:   'スマートフォン',
+    weight:  9,
+    rare:    false,
+  },
+
+  /* ───── 小吉 ───── */
   {
     grade:   '小吉',
     message: '小さな発見が、今日を特別な日に変える。\n見逃さないで。',
     lucky:   'お気に入りのマグカップ',
-    weight:  30,
+    weight:  10,
     rare:    false,
   },
+  {
+    grade:   '小吉',
+    message: '今日の「なんとなく」を\n大切にしてみて。答えはそこにある。',
+    lucky:   '窓から見える空',
+    weight:  10,
+    rare:    false,
+  },
+  {
+    grade:   '小吉',
+    message: '焦らなくていい。\n一歩一歩が、ちゃんと積み上がっている。',
+    lucky:   '読みかけの本',
+    weight:  10,
+    rare:    false,
+  },
+
+  /* ───── 末吉 ───── */
   {
     grade:   '末吉',
     message: '焦らなくていい。\nゆっくり進む歩みにも、ちゃんと意味がある。',
     lucky:   '星形のアクセサリー',
-    weight:  20,
+    weight:  7,
     rare:    false,
   },
   {
+    grade:   '末吉',
+    message: '今はまだ準備中。\n静かに力を蓄えているあなたは、強い。',
+    lucky:   '温かいスープ',
+    weight:  7,
+    rare:    false,
+  },
+  {
+    grade:   '末吉',
+    message: '小休止もいい運命の一部。\n深呼吸して、また歩き出そう。',
+    lucky:   'お気に入りのブランケット',
+    weight:  6,
+    rare:    false,
+  },
+
+  /* ───── 超大吉（レア） ───── */
+  {
     grade:   '超大吉',
     message: 'おめでとう。\nこれはとびきりのラッキーデー。\n思い切って踏み出してみて。',
-    lucky:   'Fabulous Collection の新作',
-    weight:  8,
+    lucky:   'Fabulous Collectionの新作',
+    weight:  3,
     rare:    true,
   },
+  {
+    grade:   '超大吉',
+    message: '全部うまくいく日。\n願ったことが、現実に近づいている。',
+    lucky:   '夜空の一番星',
+    weight:  3,
+    rare:    true,
+  },
+  {
+    grade:   '超大吉',
+    message: 'あなたの努力が\nついに報われるとき。受け取って。',
+    lucky:   'ピンクのお花',
+    weight:  2,
+    rare:    true,
+  },
+
+  /* ───── 凶 ───── */
   {
     grade:   '凶',
     message: '立ち止まることも、旅の一部。\n休んで、また歩き出せばいい。',
     lucky:   '温かいお茶',
-    weight:  2,
+    weight:  1,
+    rare:    false,
+  },
+  {
+    grade:   '凶',
+    message: '今日は無理せず、\n自分を甘やかしていい日。',
+    lucky:   '好きなお菓子',
+    weight:  1,
+    rare:    false,
+  },
+  {
+    grade:   '凶',
+    message: 'どん底は、上しかない場所。\n今夜はゆっくり眠って。',
+    lucky:   'ふかふかの枕',
+    weight:  1,
     rare:    false,
   },
 ];
