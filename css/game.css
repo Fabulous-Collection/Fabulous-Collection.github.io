@@ -1,0 +1,286 @@
+/* =====================================================
+  game.css — 恋愛ゲームページ専用スタイル
+  ボタンは omikuji.css のクラスを流用するため両方読み込みます。
+===================================================== */
+@import url('omikuji.css');
+
+.game-main {
+  width: 90%;
+  max-width: 480px;
+  margin-inline: auto;
+  min-height: 100svh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: clamp(20px, 4vw, 28px);
+  padding: clamp(80px, 14vw, 110px) 0 clamp(40px, 8vw, 64px);
+}
+
+.game-main [hidden] {
+  display: none !important;
+}
+
+.game-header {
+  text-align: center;
+}
+
+.game-header .section__subheading {
+  margin-bottom: 4px;
+}
+
+.game-header .section__heading {
+  justify-content: center;
+}
+
+/* ─── 共通パネル（タイトル・エンディング） ─── */
+.game-panel {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 16px;
+  text-align: center;
+  padding: clamp(28px, 7vw, 44px) clamp(18px, 5vw, 28px);
+  background: var(--color-bg-card);
+  border: 1.5px solid var(--color-border-accent);
+  border-radius: var(--radius);
+}
+
+:root:not([data-theme="dark"]) .game-panel {
+  box-shadow: 0 2px 12px rgba(0, 0, 0, 0.08);
+}
+
+.game-title__deco {
+  font-size: 0.65rem;
+  letter-spacing: 8px;
+  color: var(--color-accent);
+  opacity: 0.75;
+}
+
+.game-title__name,
+.game-end__title {
+  font-family: var(--font-en);
+  font-size: clamp(1.5rem, 6vw, 2rem);
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  color: var(--color-accent);
+  line-height: 1.3;
+}
+
+.game-title__caption {
+  font-size: 0.85rem;
+  line-height: 1.9;
+  color: var(--color-text-sub);
+}
+
+.game-end__love {
+  font-family: var(--font-en-sans);
+  font-size: 0.8rem;
+  letter-spacing: 0.1em;
+  color: var(--color-text-sub);
+}
+
+.game-end__text {
+  font-size: 0.88rem;
+  line-height: 2;
+  color: var(--color-text);
+  white-space: pre-line;
+}
+
+/* ─── プレイ画面 ─── */
+.game-play {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+/* 好感度ゲージ */
+.game-love {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.game-love__icon {
+  color: var(--color-accent);
+  font-size: 1.1rem;
+  line-height: 1;
+}
+
+.game-love__bar {
+  flex: 1;
+  height: 8px;
+  background: var(--color-border);
+  border-radius: 100px;
+  overflow: hidden;
+}
+
+.game-love__fill {
+  width: 0%;
+  height: 100%;
+  background: var(--color-accent);
+  border-radius: 100px;
+  transition: width 0.5s var(--ease-out);
+}
+
+.game-love__num {
+  min-width: 1.5em;
+  text-align: right;
+  font-family: var(--font-en-sans);
+  font-size: 0.85rem;
+  font-weight: 600;
+  color: var(--color-accent);
+}
+
+/* キャラクター表示 */
+.game-stage {
+  position: relative;
+  height: clamp(220px, 42svh, 360px);
+  display: flex;
+  justify-content: center;
+}
+
+.game-char__placeholder,
+.game-char__img {
+  height: 100%;
+  aspect-ratio: 3 / 4;
+  border-radius: var(--radius);
+}
+
+.game-char__placeholder {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-family: var(--font-script);
+  font-size: 1.6rem;
+  color: var(--color-accent);
+  background: linear-gradient(160deg, #fce7f0 0%, #f0d0df 100%);
+  border: 1.5px dashed var(--color-border-accent);
+}
+
+[data-theme="dark"] .game-char__placeholder {
+  background: linear-gradient(160deg, #2a1520 0%, #3d2530 100%);
+}
+
+.game-char__img {
+  position: absolute;
+  top: 0;
+  object-fit: cover;
+}
+
+/* 好感度の増減ポップ */
+.game-pop {
+  position: absolute;
+  top: 12%;
+  right: 8%;
+  font-family: var(--font-en-sans);
+  font-size: 1rem;
+  font-weight: 700;
+  color: var(--color-accent);
+  text-shadow: 0 0 10px rgba(246, 173, 198, 0.6);
+  pointer-events: none;
+  animation: game-pop 1.2s ease-out forwards;
+}
+
+.game-pop--down {
+  color: var(--color-text-sub);
+  text-shadow: none;
+}
+
+@keyframes game-pop {
+  0%   { opacity: 0; transform: translateY(8px); }
+  20%  { opacity: 1; }
+  100% { opacity: 0; transform: translateY(-28px); }
+}
+
+/* テキストボックス */
+.game-textbox {
+  position: relative;
+  min-height: 130px;
+  padding: 18px 20px 28px;
+  background: var(--color-bg-card);
+  border: 1.5px solid var(--color-border-accent);
+  border-radius: var(--radius);
+  cursor: pointer;
+}
+
+:root:not([data-theme="dark"]) .game-textbox {
+  box-shadow: 0 2px 12px rgba(0, 0, 0, 0.08);
+}
+
+.game-textbox__name {
+  display: inline-block;
+  margin-bottom: 8px;
+  padding: 2px 12px;
+  font-size: 0.78rem;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  color: #333333;
+  background: var(--color-accent);
+  border-radius: 100px;
+}
+
+.game-textbox__text {
+  font-size: 0.92rem;
+  line-height: 1.9;
+  color: var(--color-text);
+  white-space: pre-line;
+}
+
+.game-textbox__text.is-narration {
+  color: var(--color-text-sub);
+  font-style: italic;
+}
+
+.game-textbox__text.is-anim {
+  animation: game-fade 0.4s ease both;
+}
+
+@keyframes game-fade {
+  from { opacity: 0; transform: translateY(4px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+.game-textbox__next {
+  position: absolute;
+  right: 16px;
+  bottom: 8px;
+  font-size: 0.7rem;
+  color: var(--color-accent);
+  animation: game-blink 1.2s ease-in-out infinite;
+}
+
+@keyframes game-blink {
+  0%, 100% { opacity: 0.3; }
+  50%      { opacity: 1; }
+}
+
+/* 選択肢 */
+.game-choices {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.game-choice {
+  width: 100%;
+  padding: 14px 18px;
+  font-family: var(--font-ja);
+  font-size: 0.9rem;
+  letter-spacing: 0.06em;
+  text-align: left;
+  color: var(--color-text);
+  background: var(--color-bg-card);
+  border: 1.5px solid var(--color-border-accent);
+  border-radius: var(--radius-sm);
+  cursor: pointer;
+  animation: game-fade 0.4s ease both;
+  transition: background 0.2s, border-color 0.2s, transform 0.2s;
+}
+
+.game-choice:hover {
+  border-color: var(--color-accent);
+  background: var(--color-accent-2);
+  transform: translateY(-2px);
+}

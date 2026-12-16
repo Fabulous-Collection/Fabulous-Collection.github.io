@@ -1,0 +1,593 @@
+/* =====================================================
+  nichika.css — 七草にちかミニゲーム専用スタイル
+  スマホ縦画面を最優先。部屋の配色は黒×ピンクを引き継ぎつつ、
+  テーマ（ライト/ダーク）に関係なく温かい部屋の色で固定しています。
+===================================================== */
+
+.nk-main {
+  width: 100%;
+  max-width: 480px;
+  margin-inline: auto;
+  min-height: 100svh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 14px;
+  padding: 72px 14px 24px;
+}
+
+.nk-main [hidden] {
+  display: none !important;
+}
+
+/* ─── タイトル／結果パネル ─── */
+.nk-panel {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 14px;
+  margin-top: clamp(16px, 8vh, 64px);
+  padding: clamp(28px, 7vw, 40px) clamp(18px, 5vw, 28px);
+  text-align: center;
+  background: var(--color-bg-card);
+  border: 1.5px solid var(--color-border-accent);
+  border-radius: var(--radius);
+}
+
+:root:not([data-theme="dark"]) .nk-panel {
+  box-shadow: 0 2px 12px rgba(0, 0, 0, 0.08);
+}
+
+.nk-deco {
+  font-size: 0.65rem;
+  letter-spacing: 8px;
+  color: var(--color-accent);
+  opacity: 0.75;
+}
+
+.nk-panel__title {
+  font-family: var(--font-en);
+  font-size: clamp(1.6rem, 7vw, 2.1rem);
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  line-height: 1.3;
+  color: var(--color-accent);
+}
+
+.nk-panel__caption {
+  font-size: 0.85rem;
+  line-height: 1.95;
+  color: var(--color-text-sub);
+  white-space: pre-line;
+}
+
+.nk-result__key {
+  font-family: var(--font-en-sans);
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 0.2em;
+  color: var(--color-text-sub);
+}
+
+.nk-result__love {
+  font-family: var(--font-en-sans);
+  font-size: 0.85rem;
+  letter-spacing: 0.1em;
+  color: var(--color-text);
+}
+
+.nk-result__actions {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 12px;
+  margin-top: 8px;
+}
+
+/* ─── ボタン ─── */
+.nk-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 12px 36px;
+  font-family: var(--font-ja);
+  font-size: 0.9rem;
+  letter-spacing: 0.12em;
+  color: var(--color-accent);
+  background: transparent;
+  border: 1.5px solid var(--color-accent);
+  border-radius: 100px;
+  cursor: pointer;
+  text-decoration: none;
+  transition: background 0.2s, color 0.2s, transform 0.2s;
+}
+
+.nk-btn:hover {
+  background: var(--color-accent);
+  color: #333333;
+  transform: translateY(-2px);
+}
+
+.nk-btn--main {
+  color: #333333;
+  background: var(--color-accent);
+}
+
+.nk-btn--main:hover {
+  background: var(--color-accent-hover);
+  border-color: var(--color-accent-hover);
+}
+
+/* ─── プレイ画面 ─── */
+.nk-play {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+/* 上部 HUD：進行度 ＋ 好感度 */
+.nk-hud {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+/* 左上のシーン表示（ピンク＋白縁） */
+.nk-scene-badge {
+  position: absolute;
+  top: 10px;
+  left: 10px;
+  z-index: 4;
+  padding: 3px 16px;
+  font-family: var(--font-en-sans);
+  font-size: 0.76rem;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  color: #5a2a3c;
+  background: rgba(255, 214, 230, 0.8);
+  border: 3px solid #fff;
+  border-radius: 10px;
+  box-shadow: 0 2px 8px rgba(90, 20, 70, 0.2);
+}
+
+.nk-love {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.nk-love__icon {
+  font-size: 1.05rem;
+  line-height: 1;
+  color: var(--color-accent);
+}
+
+.nk-love__bar {
+  flex: 1;
+  height: 8px;
+  overflow: hidden;
+  background: var(--color-border);
+  border-radius: 100px;
+}
+
+.nk-love__fill {
+  width: 30%;
+  height: 100%;
+  background: var(--color-accent);
+  border-radius: 100px;
+  transition: width 0.6s var(--ease-out);
+}
+
+.nk-love__num {
+  min-width: 2.8em;
+  text-align: right;
+  font-family: var(--font-en-sans);
+  font-size: 0.78rem;
+  font-weight: 700;
+  color: var(--color-accent);
+}
+
+/* リボン枠 */
+.nk-frame {
+  position: relative;
+  padding: 3px;
+  background: #fff;
+  border-radius: 10px;
+  box-shadow: 0 6px 24px rgba(246, 173, 198, 0.4);
+}
+
+.nk-screen {
+  position: relative;
+  height: min(calc(100svh - 150px), 720px);
+  min-height: 520px;
+  overflow: hidden;
+  border-radius: 8px;
+  background: #f2bfd0;
+}
+
+/* ─── 背景：女の子の部屋（アトリエ） ─── */
+.nk-bg {
+  position: absolute;
+  inset: 0;
+  background-color: #f4c6d5;
+  background-image:
+    radial-gradient(rgba(255, 255, 255, 0.5) 2px, transparent 2.5px),
+    linear-gradient(180deg, #f8d9e3 0%, #f1bccd 100%);
+  background-size: 24px 24px, 100% 100%;
+  background-position: center;
+}
+
+/* 背景画像が入ったら CSS の飾りは隠す */
+.nk-bg.has-image {
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+}
+
+.nk-bg.has-image > * {
+  display: none;
+}
+
+/* フェアリーライト */
+.nk-lights {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 34px;
+  background:
+    radial-gradient(circle, #fff3b0 0 3px, rgba(255, 243, 176, 0.35) 4px, transparent 8px)
+    0 14px / 36px 28px repeat-x;
+  filter: drop-shadow(0 0 4px rgba(255, 236, 140, 0.8));
+  animation: nk-twinkle 2.8s ease-in-out infinite;
+}
+
+.nk-lights::before {
+  content: '';
+  position: absolute;
+  top: -10px;
+  left: -5%;
+  width: 110%;
+  height: 40px;
+  border-bottom: 2px solid rgba(160, 90, 112, 0.55);
+  border-radius: 50%;
+}
+
+@keyframes nk-twinkle {
+  0%, 100% { opacity: 1; }
+  50%      { opacity: 0.55; }
+}
+
+/* 窓 */
+.nk-window {
+  position: absolute;
+  top: 12%;
+  left: 7%;
+  width: 30%;
+  height: 21%;
+  background: linear-gradient(180deg, #cfe6ff 0%, #fde1ee 100%);
+  border: 5px solid #fff4f7;
+  border-radius: 40% 40% 6px 6px;
+  box-shadow: 0 2px 8px rgba(120, 60, 80, 0.2);
+}
+
+.nk-window::before,
+.nk-window::after {
+  content: '';
+  position: absolute;
+  background: #fff4f7;
+}
+
+.nk-window::before { top: 0; bottom: 0; left: 50%; width: 3px; }
+.nk-window::after  { left: 0; right: 0; top: 55%; height: 3px; }
+
+/* 棚 */
+.nk-shelf {
+  position: absolute;
+  top: 32%;
+  right: 5%;
+  width: 40%;
+  height: 8px;
+  background: #c98a9c;
+  border-radius: 4px;
+  box-shadow: 0 4px 6px rgba(120, 60, 80, 0.25);
+}
+
+/* 小物（絵文字。背景画像を使う場合は不要） */
+.nk-prop {
+  position: absolute;
+  line-height: 1;
+}
+
+.nk-prop--1 { top: 24%; right: 26%; font-size: 2rem; }
+.nk-prop--2 { top: 26%; right: 9%;  font-size: 1.6rem; }
+.nk-prop--3 { top: 14%; right: 14%; font-size: 1.4rem; opacity: 0.9; }
+.nk-prop--4 { top: 46%; left: 6%;   font-size: 1.3rem; opacity: 0.85; }
+.nk-prop--5 { top: 40%; left: 4%;   font-size: 2.4rem; }
+
+/* 床 */
+.nk-floor {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 26%;
+  background:
+    repeating-linear-gradient(90deg, rgba(0, 0, 0, 0.08) 0 2px, transparent 2px 64px),
+    linear-gradient(180deg, #c98a9c 0%, #a96478 100%);
+}
+
+/* ─── 立ち絵 ─── */
+.nk-sprite {
+  position: absolute;
+  top: 48px;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  opacity: 0;
+  transform: translateY(14px);
+  transition: opacity 1s ease, transform 1s ease;
+  pointer-events: none;
+}
+
+.nk-sprite.is-in {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.nk-sprite.is-pop .nk-sprite__img,
+.nk-sprite.is-pop .nk-sprite__ph {
+  animation: nk-pop 0.35s ease-out;
+}
+
+@keyframes nk-pop {
+  0%   { transform: translateY(0) scale(1); }
+  40%  { transform: translateY(-8px) scale(1.03); }
+  100% { transform: translateY(0) scale(1); }
+}
+
+.nk-sprite__img {
+  max-width: 100%;
+  max-height: 100%;
+  object-fit: contain;
+  object-position: bottom;
+}
+
+/* 立ち絵プレースホルダー（表情ごとに色が変わります） */
+.nk-sprite__ph {
+  height: 84%;
+  max-width: 80%;
+  aspect-ratio: 3 / 4;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  font-family: var(--font-script);
+  font-size: 1.4rem;
+  color: #7a3b52;
+  background: #f3d7e0;
+  border: 2px dashed rgba(122, 59, 82, 0.45);
+  border-radius: 16px;
+  transition: background 0.3s;
+}
+
+.nk-sprite__ph small {
+  font-family: var(--font-ja);
+  font-size: 0.78rem;
+  letter-spacing: 0.1em;
+}
+
+.nk-sprite__ph[data-face="blush"]  { background: #f8b9cb; }
+.nk-sprite__ph[data-face="angry"]  { background: #f4c0b0; }
+.nk-sprite__ph[data-face="jitome"] { background: #d7cfe0; }
+.nk-sprite__ph[data-face="smile"]  { background: #fbe3a8; }
+
+/* 好感度ポップ */
+.nk-pops {
+  position: absolute;
+  top: 44px;
+  right: 14px;
+  z-index: 4;
+  pointer-events: none;
+}
+
+.nk-pop {
+  display: block;
+  font-family: var(--font-en-sans);
+  font-size: 1.05rem;
+  font-weight: 700;
+  color: #fff;
+  text-shadow: 0 0 8px #e4789c, 0 1px 3px rgba(0, 0, 0, 0.4);
+  animation: nk-pop-up 1.3s ease-out forwards;
+}
+
+.nk-pop--down {
+  color: #e8d9ff;
+  text-shadow: 0 0 6px #7a6a9a, 0 1px 3px rgba(0, 0, 0, 0.4);
+}
+
+@keyframes nk-pop-up {
+  0%   { opacity: 0; transform: translateY(10px); }
+  20%  { opacity: 1; }
+  100% { opacity: 0; transform: translateY(-30px); }
+}
+
+/* ─── 下部：選択肢 ＋ メッセージウィンドウ ─── */
+.nk-bottom {
+  position: absolute;
+  left: 10px;
+  right: 10px;
+  bottom: 10px;
+  z-index: 3;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+/* 透過した薄ピンク（メッセージ窓・名前札・選択肢で共通）
+   透け具合は rgba の最後の数字（0〜1）で調整できます */
+.nk-textbox,
+.nk-textbox__name,
+.nk-choice {
+  background-color: rgba(255, 214, 230, 0.74);
+  border: 3px solid #fff;
+  border-radius: 4px;
+  -webkit-backdrop-filter: blur(2px);
+  backdrop-filter: blur(2px);
+}
+
+.nk-textbox {
+  position: relative;
+  min-height: 104px;
+  margin-top: 24px;               /* 名前札が上に乗る分 */
+  padding: 14px 18px 26px;
+  color: #5a2a3c;
+  box-shadow: 0 4px 16px rgba(90, 20, 70, 0.25);
+  cursor: pointer;
+  user-select: none;
+}
+
+/* 名前札：メッセージ窓の左上に重ねる */
+.nk-textbox__name {
+  position: absolute;
+  top: -4px;
+  left: -3px;
+  transform: translateY(-100%);
+  padding: 2px 16px;
+  font-size: 0.82rem;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  white-space: nowrap;
+  color: #5a2a3c;
+}
+
+.nk-textbox__text {
+  min-height: 3.6em;
+  font-size: 0.92rem;
+  line-height: 1.8;
+  letter-spacing: 0.06em;
+  white-space: pre-line;
+}
+
+.nk-textbox__text.is-narration {
+  color: #8a5068;
+  font-style: italic;
+}
+
+.nk-textbox__next {
+  position: absolute;
+  right: 14px;
+  bottom: 6px;
+  font-size: 0.7rem;
+  color: #e4789c;
+  animation: nk-blink 1.2s ease-in-out infinite;
+}
+
+@keyframes nk-blink {
+  0%, 100% { opacity: 0.3; }
+  50%      { opacity: 1; }
+}
+
+/* 選択肢 */
+.nk-choices {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.nk-choice {
+  width: 100%;
+  padding: 12px 16px;
+  font-family: var(--font-ja);
+  font-size: 0.88rem;
+  letter-spacing: 0.06em;
+  text-align: left;
+  color: #5a2a3c;
+  box-shadow: 0 3px 10px rgba(90, 20, 70, 0.2);
+  cursor: pointer;
+  opacity: 0;
+  animation: nk-rise 0.5s ease-out forwards;
+  transition: filter 0.2s, transform 0.2s;
+}
+
+.nk-choice:hover,
+.nk-choice:focus-visible {
+  background-color: rgba(255, 228, 238, 0.92);
+  transform: translateY(-2px);
+}
+
+@keyframes nk-rise {
+  from { opacity: 0; transform: translateY(18px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+/* ─── オープニングのモノローグ ─── */
+.nk-intro {
+  position: absolute;
+  inset: 0;
+  z-index: 6;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 16px;
+  padding: 24px;
+  text-align: center;
+  cursor: pointer;
+  background: radial-gradient(ellipse at center, #3a1626 0%, #160810 100%);
+  transition: opacity 1.1s ease;
+}
+
+.nk-intro.is-out {
+  opacity: 0;
+  pointer-events: none;
+}
+
+.nk-intro__lines {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+}
+
+.nk-intro__line {
+  font-size: 0.98rem;
+  line-height: 2;
+  letter-spacing: 0.1em;
+  color: #ffe3ec;
+  text-shadow: 0 0 12px rgba(246, 173, 198, 0.55);
+  white-space: pre-line;
+  opacity: 0;
+  transform: translateY(8px);
+  transition: opacity 1.2s ease, transform 1.2s ease;
+}
+
+.nk-intro__line.is-on {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.nk-intro__hint {
+  font-family: var(--font-en-sans);
+  font-size: 0.7rem;
+  letter-spacing: 0.2em;
+  color: #f6adc6;
+  animation: nk-blink 1.2s ease-in-out infinite;
+}
+
+/* ─── 注意書き ─── */
+.nk-footer {
+  margin-top: auto;
+  padding-top: 8px;
+  font-size: 0.68rem;
+  line-height: 1.9;
+  text-align: center;
+  color: var(--color-text-sub);
+}

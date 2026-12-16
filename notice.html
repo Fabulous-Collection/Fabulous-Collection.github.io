@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Notice | Fabulous Collection</title>
+  <meta name="robots" content="noindex, nofollow">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;600&family=Petit+Formal+Script&family=Montserrat:wght@400;600;700&family=Zen+Kaku+Gothic+New:wght@400;500;700&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/notice.css">
+</head>
+<body>
+
+  <!-- テーマ切り替えボタン -->
+  <button id="theme-btn" class="theme-btn" aria-label="テーマを切り替える" title="テーマ切り替え">
+    <span class="theme-btn__dot" aria-hidden="true"></span>
+  </button>
+
+  <!-- ハンバーガーメニューボタン -->
+  <button id="menu-btn" class="menu-btn" aria-label="メニューを開く" aria-expanded="false" aria-controls="drawer">
+    <span class="menu-btn__line"></span>
+    <span class="menu-btn__line"></span>
+    <span class="menu-btn__line"></span>
+  </button>
+
+  <!-- ドロワーメニュー -->
+  <nav id="drawer" class="drawer" aria-hidden="true">
+    <ul class="drawer__list">
+      <li><a href="index.html"          class="drawer__link">Top</a></li>
+      <li><a href="index.html#news"     class="drawer__link">News &amp; Event</a></li>
+      <li><a href="index.html#gallery"  class="drawer__link">Gallery</a></li>
+      <li><a href="index.html#goods"    class="drawer__link">Goods</a></li>
+      <li><a href="index.html#member"   class="drawer__link">Member</a></li>
+      <li><a href="index.html#contact"  class="drawer__link">Contact</a></li>
+      <li><a href="notice.html"         class="drawer__link">Notice</a></li>
+      <li><a href="omikuji.html"        class="drawer__link drawer__link--accent">✦ Omikuji</a></li>
+      <li><a href="nichika.html"        class="drawer__link drawer__link--accent">♥ Nichika Game</a></li>
+    </ul>
+  </nav>
+  <div id="drawer-overlay" class="drawer-overlay" aria-hidden="true"></div>
+
+  <!-- ===================================================
+    メインコンテンツ
+    文章を編集するときは各 <section class="notice-block"> 内の
+    <p> / <li> を書き換えてください。
+  =================================================== -->
+  <main class="notice-main">
+
+    <header class="notice-header">
+      <p class="section__subheading">please read</p>
+      <h1 class="section__heading">
+        <span class="section__heading-line" aria-hidden="true">✦</span>
+        <span class="section__heading-text">Notice</span>
+        <span class="section__heading-line section__heading-line--right" aria-hidden="true">✦</span>
+      </h1>
+    </header>
+
+    <!-- ① GitHub とは -->
+    <section class="notice-block">
+      <h2 class="notice-block__title">
+        <span class="notice-block__num">01</span>
+        GitHubとは
+      </h2>
+      <p>
+        GitHub（ギットハブ）は、世界中の開発者が利用しているソフトウェア開発・公開のためのプラットフォームです。
+        プログラムやWebサイトのデータを保管し、公開することができます。
+      </p>
+      <p>
+        そのなかの「GitHub Pages」という機能を使うと、HTMLファイルなどの静的なデータをそのままWebサイトとして公開できます。
+        当サイトはこの GitHub Pages を利用して公開しています。
+      </p>
+    </section>
+
+    <!-- ② 広告・収益について -->
+    <section class="notice-block">
+      <h2 class="notice-block__title">
+        <span class="notice-block__num">02</span>
+        広告・収益について
+      </h2>
+      <p>
+        当サイトは GitHub Pages 上で構築されており、<strong>広告は一切掲載していません。</strong>
+        また、当サイトの運営によって<strong>収入は一切発生していません。</strong>
+      </p>
+      <ul class="notice-list">
+        <li>広告バナー・アフィリエイトリンクの掲載なし</li>
+        <li>サイト閲覧・アクセスによる収益なし</li>
+        <li>有料コンテンツ・会員制コンテンツなし</li>
+      </ul>
+      <p class="notice-note">
+        ※ BOOTH 等の通販ページでの頒布物の販売は、当サイトとは別の外部サービス上で行っています。
+      </p>
+    </section>
+
+    <!-- ③ 二次創作について -->
+    <section class="notice-block">
+      <h2 class="notice-block__title">
+        <span class="notice-block__num">03</span>
+        二次創作作品の掲載について
+      </h2>
+      <p>
+        上記のとおり、当サイトは広告がなく収益も発生しない非営利のページです。
+        そのため、各作品の公式ガイドラインの範囲内で、二次創作作品を掲載しています。
+      </p>
+      <ul class="notice-list">
+        <li>原作・権利者様のガイドラインに従って掲載しています</li>
+        <li>権利者様・公式様とは一切関係ありません</li>
+        <li>掲載内容に問題がある場合は、速やかに対応いたします</li>
+      </ul>
+    </section>
+
+    <!-- ④ 転載・AI学習の禁止 -->
+    <section class="notice-block">
+      <h2 class="notice-block__title">
+        <span class="notice-block__num">04</span>
+        無断転載・AI学習の禁止
+      </h2>
+      <p>
+        当サイトに掲載しているイラスト・画像・文章等の無断転載、無断使用、
+        および生成AIの学習への利用を固く禁止します。
+      </p>
+    </section>
+
+    <!-- ⑤ お問い合わせ -->
+    <section class="notice-block">
+      <h2 class="notice-block__title">
+        <span class="notice-block__num">05</span>
+        お問い合わせ
+      </h2>
+      <p>
+        掲載内容に関するご連絡は、公式 X（<a href="https://twitter.com/fabulous__02" target="_blank" rel="noopener noreferrer" class="notice-link">@fabulous__02</a>）のDMまたはマシュマロよりお願いいたします。
+      </p>
+    </section>
+
+    <!-- トップへ戻る -->
+    <div class="notice-back">
+      <a href="index.html" class="btn btn--more">← Back to Top</a>
+    </div>
+
+  </main>
+
+  <script src="js/notice.js"></script>
+</body>
+</html>

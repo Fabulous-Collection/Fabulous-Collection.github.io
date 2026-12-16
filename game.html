@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Love Game | Fabulous Collection</title>
+  <meta name="robots" content="noindex, nofollow">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;600&family=Petit+Formal+Script&family=Montserrat:wght@400;600;700&family=Zen+Kaku+Gothic+New:wght@400;500;700&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/game.css">
+</head>
+<body>
+
+  <!-- テーマ切り替えボタン -->
+  <button id="theme-btn" class="theme-btn" aria-label="テーマを切り替える" title="テーマ切り替え">
+    <span class="theme-btn__dot" aria-hidden="true"></span>
+  </button>
+
+  <!-- ハンバーガーメニューボタン -->
+  <button id="menu-btn" class="menu-btn" aria-label="メニューを開く" aria-expanded="false" aria-controls="drawer">
+    <span class="menu-btn__line"></span>
+    <span class="menu-btn__line"></span>
+    <span class="menu-btn__line"></span>
+  </button>
+
+  <!-- ドロワーメニュー -->
+  <nav id="drawer" class="drawer" aria-hidden="true">
+    <ul class="drawer__list">
+      <li><a href="index.html"          class="drawer__link">Top</a></li>
+      <li><a href="index.html#news"     class="drawer__link">News &amp; Event</a></li>
+      <li><a href="index.html#gallery"  class="drawer__link">Gallery</a></li>
+      <li><a href="index.html#goods"    class="drawer__link">Goods</a></li>
+      <li><a href="index.html#member"   class="drawer__link">Member</a></li>
+      <li><a href="index.html#contact"  class="drawer__link">Contact</a></li>
+      <li><a href="notice.html"         class="drawer__link">Notice</a></li>
+      <li><a href="omikuji.html"        class="drawer__link drawer__link--accent">✦ Omikuji</a></li>
+      <li><a href="game.html"           class="drawer__link drawer__link--accent">♥ Love Game</a></li>
+    </ul>
+  </nav>
+  <div id="drawer-overlay" class="drawer-overlay" aria-hidden="true"></div>
+
+  <main class="game-main">
+
+    <header class="game-header">
+      <p class="section__subheading">choose your story</p>
+      <h1 class="section__heading">
+        <span class="section__heading-line" aria-hidden="true">✦</span>
+        <span class="section__heading-text">Love Game</span>
+        <span class="section__heading-line section__heading-line--right" aria-hidden="true">✦</span>
+      </h1>
+    </header>
+
+    <!-- ===== タイトル画面 ===== -->
+    <section id="screen-title" class="game-panel game-title">
+      <p class="game-title__deco" aria-hidden="true">✦ ✦ ✦</p>
+      <h2 class="game-title__name" id="title-name"></h2>
+      <p class="game-title__caption" id="title-caption"></p>
+      <button class="btn omikuji-btn" id="start-btn">はじめる</button>
+    </section>
+
+    <!-- ===== プレイ画面 ===== -->
+    <section id="screen-play" class="game-play" hidden>
+
+      <!-- 好感度ゲージ -->
+      <div class="game-love" aria-live="polite">
+        <span class="game-love__icon" aria-hidden="true">♥</span>
+        <div class="game-love__bar"><div class="game-love__fill" id="love-fill"></div></div>
+        <span class="game-love__num" id="love-num">0</span>
+      </div>
+
+      <!-- キャラクター表示（画像が無い場合は枠が表示されます） -->
+      <div class="game-stage" id="game-stage">
+        <div class="game-char__placeholder" id="char-placeholder" aria-hidden="true"></div>
+        <img class="game-char__img" id="char-img" src="" alt="">
+      </div>
+
+      <!-- テキストボックス（タップで次へ） -->
+      <div class="game-textbox" id="textbox" role="button" tabindex="0" aria-label="タップで次へ">
+        <p class="game-textbox__name" id="line-name"></p>
+        <p class="game-textbox__text" id="line-text"></p>
+        <span class="game-textbox__next" id="line-next" aria-hidden="true">▼</span>
+      </div>
+
+      <!-- 選択肢 -->
+      <div class="game-choices" id="choices" hidden></div>
+
+    </section>
+
+    <!-- ===== エンディング画面 ===== -->
+    <section id="screen-end" class="game-panel game-end" hidden>
+      <p class="game-title__deco" aria-hidden="true">✦ ✦ ✦</p>
+      <h2 class="game-end__title" id="end-title"></h2>
+      <p class="game-end__love">好感度 <span id="end-love"></span> / <span id="end-max"></span></p>
+      <p class="game-end__text" id="end-text"></p>
+      <div class="omikuji-actions">
+        <a id="end-tweet" href="#" target="_blank" rel="noopener noreferrer"
+           class="btn omikuji-btn omikuji-btn--tweet">𝕏 結果をポストする</a>
+        <button class="btn omikuji-btn omikuji-btn--retry" id="retry-btn">もう一度あそぶ</button>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- テーマ・ドロワーは notice.js を共用 -->
+  <script src="js/notice.js"></script>
+  <script src="js/game-data.js"></script>
+  <script src="js/game.js"></script>
+</body>
+</html>

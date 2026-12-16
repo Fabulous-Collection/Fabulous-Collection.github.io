@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>魔法のアトリエ | Fabulous Collection</title>
+  <meta name="robots" content="noindex, nofollow">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;600&family=Petit+Formal+Script&family=Montserrat:wght@400;600;700&family=Zen+Kaku+Gothic+New:wght@400;500;700&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/nichika.css">
+</head>
+<body>
+
+  <!-- テーマ切り替えボタン -->
+  <button id="theme-btn" class="theme-btn" aria-label="テーマを切り替える" title="テーマ切り替え">
+    <span class="theme-btn__dot" aria-hidden="true"></span>
+  </button>
+
+  <!-- ハンバーガーメニューボタン（右上固定） -->
+  <button id="menu-btn" class="menu-btn" aria-label="メニューを開く" aria-expanded="false" aria-controls="drawer">
+    <span class="menu-btn__line"></span>
+    <span class="menu-btn__line"></span>
+    <span class="menu-btn__line"></span>
+  </button>
+
+  <!-- ドロワーメニュー（Top でトップページに戻れます） -->
+  <nav id="drawer" class="drawer" aria-hidden="true">
+    <ul class="drawer__list">
+      <li><a href="index.html"          class="drawer__link">Top</a></li>
+      <li><a href="index.html#news"     class="drawer__link">News &amp; Event</a></li>
+      <li><a href="index.html#gallery"  class="drawer__link">Gallery</a></li>
+      <li><a href="index.html#goods"    class="drawer__link">Goods</a></li>
+      <li><a href="index.html#member"   class="drawer__link">Member</a></li>
+      <li><a href="index.html#contact"  class="drawer__link">Contact</a></li>
+      <li><a href="notice.html"         class="drawer__link">Notice</a></li>
+      <li><a href="omikuji.html"        class="drawer__link drawer__link--accent">✦ Omikuji</a></li>
+      <li><a href="nichika.html"        class="drawer__link drawer__link--accent">♥ Nichika Game</a></li>
+    </ul>
+  </nav>
+  <div id="drawer-overlay" class="drawer-overlay" aria-hidden="true"></div>
+
+  <main class="nk-main">
+
+    <!-- ===================================================
+      タイトル画面
+    =================================================== -->
+    <section id="nk-title" class="nk-panel">
+      <p class="nk-deco" aria-hidden="true">✦ ✦ ✦</p>
+      <p class="section__subheading">Fabulous Collection presents</p>
+      <h1 class="nk-panel__title" id="nk-title-name"></h1>
+      <p class="nk-panel__caption" id="nk-title-caption"></p>
+      <button class="nk-btn nk-btn--main" id="nk-start-btn" type="button">はじめる</button>
+    </section>
+
+    <!-- ===================================================
+      プレイ画面
+    =================================================== -->
+    <section id="nk-play" class="nk-play" hidden>
+
+      <!-- 上部：進行度 ＋ 好感度ゲージ -->
+      <div class="nk-hud">
+        <div class="nk-love" aria-label="好感度">
+          <span class="nk-love__icon" aria-hidden="true">♥</span>
+          <div class="nk-love__bar"><div class="nk-love__fill" id="nk-love-fill"></div></div>
+          <span class="nk-love__num" id="nk-love-num">30%</span>
+        </div>
+      </div>
+
+      <!-- ステージ（リボン枠つき） -->
+      <div class="nk-frame">
+        <div class="nk-screen" id="nk-screen">
+
+          <!-- 左上のシーン表示（進行度） -->
+          <span class="nk-scene-badge" id="nk-scene">Scene 1/5</span>
+
+          <!-- 背景：女の子の部屋（アトリエ）。画像があれば JS が差し替えます -->
+          <div class="nk-bg" id="nk-bg" aria-hidden="true">
+            <div class="nk-lights"></div>
+            <div class="nk-window"></div>
+            <div class="nk-props">
+              <span class="nk-prop nk-prop--1">🧸</span>
+              <span class="nk-prop nk-prop--2">🎀</span>
+              <span class="nk-prop nk-prop--3">🧵</span>
+              <span class="nk-prop nk-prop--4">🪡</span>
+              <span class="nk-prop nk-prop--5">👗</span>
+            </div>
+            <div class="nk-shelf"></div>
+            <div class="nk-floor"></div>
+          </div>
+
+          <!-- 立ち絵 -->
+          <div class="nk-sprite" id="nk-sprite">
+            <div class="nk-sprite__ph" id="nk-sprite-ph" data-face="normal" aria-hidden="true">
+              <span id="nk-ph-name">七草 にちか</span>
+              <small id="nk-ph-face"></small>
+            </div>
+            <img class="nk-sprite__img" id="nk-sprite-img" src="" alt="七草にちか">
+          </div>
+
+          <!-- 好感度ポップ用 -->
+          <div class="nk-pops" id="nk-pops" aria-hidden="true"></div>
+
+          <!-- 下部：選択肢 ＋ メッセージウィンドウ -->
+          <div class="nk-bottom" id="nk-bottom" hidden>
+            <div class="nk-choices" id="nk-choices" hidden></div>
+
+            <div class="nk-textbox" id="nk-textbox" role="button" tabindex="0" aria-label="タップで次へ">
+              <p class="nk-textbox__name" id="nk-name"></p>
+              <p class="nk-textbox__text" id="nk-text"></p>
+              <span class="nk-textbox__next" id="nk-next" aria-hidden="true">▼</span>
+            </div>
+          </div>
+
+          <!-- オープニングのモノローグ（黒背景→フェードアウトで部屋へ） -->
+          <div class="nk-intro" id="nk-intro" role="button" tabindex="0" aria-label="タップで次へ">
+            <div class="nk-intro__lines" id="nk-intro-lines"></div>
+            <span class="nk-intro__hint" id="nk-intro-hint" hidden aria-hidden="true">▼ tap</span>
+          </div>
+
+        </div>
+      </div>
+
+    </section>
+
+    <!-- ===================================================
+      結果画面
+    =================================================== -->
+    <section id="nk-result" class="nk-panel" hidden>
+      <p class="nk-deco" aria-hidden="true">✦ ✦ ✦</p>
+      <p class="nk-result__key" id="nk-end-key"></p>
+      <h2 class="nk-panel__title" id="nk-end-title"></h2>
+      <p class="nk-result__love">好感度 <span id="nk-end-love"></span>%</p>
+      <div class="nk-result__actions">
+        <a id="nk-end-tweet" href="#" target="_blank" rel="noopener noreferrer"
+           class="nk-btn nk-btn--main">𝕏 結果をポストする</a>
+        <button class="nk-btn" id="nk-retry-btn" type="button">最初から遊ぶ</button>
+      </div>
+    </section>
+
+    <!-- 注意書き -->
+    <footer class="nk-footer">
+      当コンテンツは『アイドルマスター シャイニーカラーズ』の非公式二次創作ミニゲームです。<br>
+      公式関係者様とは一切関係ございません。<br>
+      無断転載・AI学習禁止
+    </footer>
+
+  </main>
+
+  <!-- テーマ・ドロワーは notice.js を共用 -->
+  <script src="js/notice.js"></script>
+  <script src="js/nichika-scenario.js"></script>
+  <script src="js/nichika.js"></script>
+</body>
+</html>
