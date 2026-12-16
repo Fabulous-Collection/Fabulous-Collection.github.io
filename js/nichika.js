@@ -75,8 +75,15 @@ nk('nk-title-caption').textContent = NICHIKA_TITLE.caption;
 })();
 
 /* ─── 立ち絵：読み込めない間は枠を表示 ─── */
-NK.img.addEventListener('error', () => { NK.img.hidden = true; });
-NK.img.addEventListener('load',  () => { NK.img.hidden = false; });
+/* 画像が読み込めたら枠を隠し、読み込めなければ枠を出す */
+NK.img.addEventListener('load', () => {
+  NK.img.hidden = false;
+  NK.ph.hidden  = true;
+});
+NK.img.addEventListener('error', () => {
+  NK.img.hidden = true;
+  NK.ph.hidden  = false;
+});
 
 function setFace(face) {
   if (!face || !NICHIKA_CONFIG.sprites[face] || face === nkState.face) return;

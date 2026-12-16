@@ -354,6 +354,7 @@
 }
 
 .nk-sprite__img {
+  min-width: 0;
   max-width: 100%;
   max-height: 100%;
   object-fit: contain;
