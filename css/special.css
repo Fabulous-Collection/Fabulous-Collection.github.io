@@ -1,0 +1,151 @@
+/* =====================================================
+  special.css — Special ページ専用スタイル
+===================================================== */
+
+.special-main {
+  width: 90%;
+  max-width: 780px;
+  margin-inline: auto;
+  padding: clamp(80px, 14vw, 120px) 0 clamp(48px, 8vw, 80px);
+}
+
+.special-header {
+  margin-bottom: clamp(28px, 5vw, 44px);
+  text-align: center;
+}
+
+.special-header .section__subheading {
+  margin-bottom: 4px;
+}
+
+.special-header .section__heading {
+  justify-content: center;
+}
+
+/* ─── メインビジュアル（ギャラリーと同じくタップで拡大） ─── */
+.special-visual {
+  margin: 0 0 clamp(32px, 6vw, 48px);
+  cursor: pointer;
+}
+
+.special-visual__thumb {
+  position: relative;
+  overflow: hidden;
+  aspect-ratio: 16 / 9;
+  background: var(--color-bg-card);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius);
+}
+
+:root:not([data-theme="dark"]) .special-visual__thumb {
+  box-shadow: 0 2px 12px rgba(0, 0, 0, 0.08);
+}
+
+.special-visual__thumb img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  transition: transform 0.4s var(--ease-out);
+}
+
+.special-visual:hover .special-visual__thumb img {
+  transform: scale(1.02);
+}
+
+/* ホバー時の薄い暗幕（ギャラリーと同じ） */
+.special-visual__thumb::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.12);
+  opacity: 0;
+  transition: opacity 0.25s;
+}
+
+.special-visual:hover .special-visual__thumb::after,
+.special-visual:focus-visible .special-visual__thumb::after {
+  opacity: 1;
+}
+
+.special-visual__caption {
+  margin-top: 8px;
+  font-size: 0.75rem;
+  letter-spacing: 0.06em;
+  text-align: center;
+  color: var(--color-text-sub);
+}
+
+/* ─── コンテンツ一覧 ─── */
+.special-list {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.special-card {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  padding: clamp(16px, 4vw, 22px) clamp(18px, 4vw, 26px);
+  color: var(--color-text);
+  text-decoration: none;
+  background: var(--color-bg-card);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius);
+  transition: border-color 0.2s, transform 0.2s, box-shadow 0.2s;
+}
+
+:root:not([data-theme="dark"]) .special-card {
+  box-shadow: 0 2px 12px rgba(0, 0, 0, 0.08);
+}
+
+.special-card:hover {
+  border-color: var(--color-accent);
+  transform: translateY(-2px);
+  box-shadow: 0 6px 20px rgba(246, 173, 198, 0.2);
+}
+
+.special-card__icon {
+  flex-shrink: 0;
+  width: 44px;
+  height: 44px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.1rem;
+  color: var(--color-accent);
+  background: var(--color-accent-2);
+  border-radius: 50%;
+}
+
+.special-card__body {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.special-card__title {
+  font-family: var(--font-en);
+  font-size: 1.25rem;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+}
+
+.special-card__text {
+  font-size: 0.8rem;
+  line-height: 1.7;
+  color: var(--color-text-sub);
+}
+
+.special-card__arrow {
+  flex-shrink: 0;
+  color: var(--color-accent);
+}
+
+/* ─── トップへ戻る ─── */
+.notice-back {
+  display: flex;
+  justify-content: center;
+  margin-top: clamp(28px, 5vw, 44px);
+}

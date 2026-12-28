@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Special | Fabulous Collection</title>
+  <meta name="robots" content="noindex, nofollow">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;600&family=Petit+Formal+Script&family=Montserrat:wght@400;600;700&family=Zen+Kaku+Gothic+New:wght@400;500;700&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/special.css">
+</head>
+<body>
+
+  <!-- テーマ切り替えボタン -->
+  <button id="theme-btn" class="theme-btn" aria-label="テーマを切り替える" title="テーマ切り替え">
+    <span class="theme-btn__dot" aria-hidden="true"></span>
+  </button>
+
+  <!-- ハンバーガーメニューボタン -->
+  <button id="menu-btn" class="menu-btn" aria-label="メニューを開く" aria-expanded="false" aria-controls="drawer">
+    <span class="menu-btn__line"></span>
+    <span class="menu-btn__line"></span>
+    <span class="menu-btn__line"></span>
+  </button>
+
+  <!-- ドロワーメニュー -->
+  <nav id="drawer" class="drawer" aria-hidden="true">
+    <ul class="drawer__list">
+      <li><a href="index.html"          class="drawer__link">Top</a></li>
+      <li><a href="index.html#news"     class="drawer__link">News &amp; Event</a></li>
+      <li><a href="index.html#gallery"  class="drawer__link">Gallery</a></li>
+      <li><a href="index.html#goods"    class="drawer__link">Goods</a></li>
+      <li><a href="index.html#member"   class="drawer__link">Member</a></li>
+      <li><a href="index.html#contact"  class="drawer__link">Contact</a></li>
+      <li><a href="notice.html"         class="drawer__link">Notice</a></li>
+      <li><a href="special.html"        class="drawer__link drawer__link--accent">✦ Special</a></li>
+    </ul>
+  </nav>
+  <div id="drawer-overlay" class="drawer-overlay" aria-hidden="true"></div>
+
+  <main class="special-main">
+
+    <header class="special-header">
+      <p class="section__subheading">special contents</p>
+      <h1 class="section__heading">
+        <span class="section__heading-line" aria-hidden="true">✦</span>
+        <span class="section__heading-text">Special</span>
+        <span class="section__heading-line section__heading-line--right" aria-hidden="true">✦</span>
+      </h1>
+    </header>
+
+    <!-- ===================================================
+      サイトヘッダー画像（タップで全画面表示）
+      ギャラリーと同じく data-modal-src の画像がモーダルで開きます
+    =================================================== -->
+    <figure
+      class="special-visual modal-trigger"
+      data-modal-src="images/header_web.png"
+      data-modal-alt="Fabulous Collection メインビジュアル"
+      role="button"
+      tabindex="0"
+      aria-label="メインビジュアルを全画面で表示"
+    >
+      <div class="special-visual__thumb">
+        <img src="images/header_web.png" alt="Fabulous Collection メインビジュアル" loading="lazy">
+      </div>
+      <figcaption class="special-visual__caption">Main Visual（タップで全画面表示）</figcaption>
+    </figure>
+
+    <!-- ===================================================
+      コンテンツ一覧
+      増やすときは .special-card ブロックをコピーしてください
+    =================================================== -->
+    <div class="special-list">
+
+      <a href="omikuji.html" class="special-card">
+        <span class="special-card__icon" aria-hidden="true">✦</span>
+        <span class="special-card__body">
+          <span class="special-card__title">Omikuji</span>
+          <span class="special-card__text">今日の運勢をカードで占う、おみくじ。</span>
+        </span>
+        <span class="special-card__arrow" aria-hidden="true">→</span>
+      </a>
+
+      <a href="nichika.html" class="special-card">
+        <span class="special-card__icon" aria-hidden="true">♥</span>
+        <span class="special-card__body">
+          <span class="special-card__title">Game</span>
+          <span class="special-card__text">選択肢で好感度を上げる、ノベル風ミニゲーム。</span>
+        </span>
+        <span class="special-card__arrow" aria-hidden="true">→</span>
+      </a>
+
+    </div>
+
+    <div class="notice-back">
+      <a href="index.html" class="btn btn--more">← Back to Top</a>
+    </div>
+
+  </main>
+
+  <!-- モーダル（画像の全画面表示） -->
+  <div id="modal" class="modal" aria-hidden="true" role="dialog" aria-modal="true" aria-label="画像拡大表示">
+    <div class="modal__backdrop" id="modal-backdrop"></div>
+    <div class="modal__content">
+      <button class="modal__close" id="modal-close" aria-label="閉じる">&times;</button>
+      <img id="modal-img" src="" alt="" class="modal__img">
+    </div>
+  </div>
+
+  <!-- テーマ・ドロワーは notice.js を共用 -->
+  <script src="js/notice.js"></script>
+  <script src="js/special.js"></script>
+</body>
+</html>
