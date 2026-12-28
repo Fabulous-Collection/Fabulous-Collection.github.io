@@ -100,8 +100,15 @@
     <section id="top" class="section section--hero">
       <!-- 看板イラスト: images/hero.jpg などのパスに差し替えてください -->
       <div class="hero__visual">
-        <div class="hero__image-placeholder">
-          <span>看板イラスト</span>
+        <!-- メインビジュアル（透過PNG）。背景色はテーマの色が透けます。
+             元画像: images/header.png（16MB）をWeb用に縮小したものを使用
+               PC   : images/header_web.png（幅2560px）
+               スマホ: images/header_sp.png （幅1600px） -->
+        <div class="hero__art">
+          <picture>
+            <source media="(max-width: 639px)" srcset="images/header_sp.png">
+            <img src="images/header_web.png" alt="Fabulous Collection メインビジュアル" fetchpriority="high">
+          </picture>
         </div>
 
         <!-- サークル名・キャッチコピーを画像の下部にオーバーレイ -->
